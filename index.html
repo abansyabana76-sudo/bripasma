@@ -73,7 +73,7 @@
           <select id="loginRole" class="w-full border border-slate-300 rounded-xl p-3 text-sm font-bold text-[#0F294A]">
             <option value="BENDAHARA">Bendahara (Kelola Kas & Keuangan)</option>
             <option value="SEKRETARIS">Sekretaris & Pelatih (Capas, Arsip & Galeri)</option>
-            <option value="KOMANDAN">Komandan / Admin (Akses Penuh)</option>
+            <option value="KOMANDAN">Koordinator / Admin (Akses Penuh)</option>
           </select>
         </div>
         <div>
@@ -206,7 +206,7 @@
 
       <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-5 text-center">
         <div class="p-6 rounded-2xl border border-slate-200 bg-white hover:border-[#0F294A] hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
-          <span class="text-[11px] font-bold text-[#DC2626] uppercase tracking-wider">Komandan Satuan</span>
+          <span class="text-[11px] font-bold text-[#DC2626] uppercase tracking-wider">Koordinator Satuan</span>
           <h4 id="dispKomandan" class="font-extrabold text-[#0F294A] text-lg mt-1.5">Belum Diatur</h4>
           <p id="dispKomandanKelas" class="text-xs font-semibold text-slate-500 mt-1">Pimpinan Satuan</p>
         </div>
@@ -221,7 +221,7 @@
           <p id="dispBendaharaKelas" class="text-xs font-semibold text-slate-500 mt-1">Keuangan & Kas</p>
         </div>
         <div class="p-6 rounded-2xl border border-slate-200 bg-white hover:border-[#0F294A] hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
-          <span class="text-[11px] font-bold text-[#DC2626] uppercase tracking-wider">Koord. Pelatih</span>
+          <span class="text-[11px] font-bold text-[#DC2626] uppercase tracking-wider">Koord. PSDM</span>
           <h4 id="dispPelatih" class="font-extrabold text-[#0F294A] text-lg mt-1.5">Belum Diatur</h4>
           <p id="dispPelatihKelas" class="text-xs font-semibold text-slate-500 mt-1">Divisi Kepelatihan</p>
         </div>
@@ -500,7 +500,7 @@
           <div>
             <label class="text-xs font-bold text-slate-600">Nama Koordinator Satuan & Kelas</label>
             <div class="flex gap-2 mt-1">
-              <input type="text" id="pKomandan" placeholder="Nama Komandan" class="w-2/3 border rounded-xl p-2.5 text-sm">
+              <input type="text" id="pKomandan" placeholder="Nama Koordinator" class="w-2/3 border rounded-xl p-2.5 text-sm">
               <input type="text" id="pKomandanKls" placeholder="XI TJKT 1" class="w-1/3 border rounded-xl p-2.5 text-sm">
             </div>
           </div>
@@ -572,7 +572,7 @@
     let currentRole = null;
     let cachedCapas = [];
     let cachedKas = [];
-    const PINS = { BENDAHARA: '1122', SEKRETARIS: '3344', KOMANDAN: '9999' };
+    const PINS = { BENDAHARA: '1122', SEKRETARIS: '3344', KOORDINATOR: '9999' };
 
     window.bukaLightbox = (url, kat, cap) => {
       document.getElementById('lightboxImg').src = url;
@@ -594,8 +594,8 @@
           <button id="toggleViewBtn" onclick="switchView('public')" class="text-xs font-bold px-3.5 py-2 rounded-xl bg-[#0F294A] text-white">Halaman Depan</button>
           <button onclick="location.reload()" class="text-xs font-bold px-3 py-2 rounded-xl bg-red-50 text-[#DC2626]">Keluar</button>
         `;
-        const canKas = (role === 'BENDAHARA' || role === 'KOMANDAN');
-        const canSek = (role === 'SEKRETARIS' || role === 'KOMANDAN');
+        const canKas = (role === 'BENDAHARA' || role === 'KOORDINATOR');
+        const canSek = (role === 'SEKRETARIS' || role === 'KOORDINATOR');
         document.getElementById('formKas').style.display = canKas ? 'grid' : 'none';
         document.getElementById('formAbsen').style.display = canSek ? 'grid' : 'none';
         document.getElementById('formGaleri').style.display = canSek ? 'grid' : 'none';
