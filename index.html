@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BRIPASMA — Brigade Paskibra SMKN Manonjaya (@paskibra.skema)</title>
-  <link rel="icon" type="image/jpeg" href="logo-paskibra.png.jpg?v=2">
+  <link rel="icon" type="image/jpeg" href="logo-bripasma.jpg?v=3">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
       <a href="#" onclick="switchView('public')" class="flex items-center gap-3 group active:scale-95 transition-transform">
         <div class="w-11 h-11 rounded-xl bg-black p-1 flex items-center justify-center shadow-md border-2 border-[#0F294A] group-hover:border-[#DC2626] transition-colors overflow-hidden">
-          <img src="logo-paskibra.png.jpg" alt="Logo BRIPASMA" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300">
+          <img src="logo-bripasma.jpg" alt="Logo BRIPASMA" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300">
         </div>
         <div>
           <span class="font-extrabold text-lg text-[#0F294A] block leading-none tracking-tight group-hover:text-[#DC2626] transition-colors">BRIPASMA</span>
@@ -134,7 +134,6 @@
           </div>
         </div>
 
-        <!-- Kolom Kanan: Kartu Dokumentasi Utama -->
         <div class="lg:col-span-5">
           <div class="relative mx-auto max-w-md">
             <div class="absolute -inset-2 bg-gradient-to-tr from-[#0F294A] to-[#DC2626] rounded-3xl opacity-15 blur-lg"></div>
@@ -153,7 +152,7 @@
       </div>
     </section>
 
-    <!-- 2. PAPAN PENGUMUMAN & JADWAL LATIHAN -->
+    <!-- 2. PAPAN PENGUMUMAN -->
     <section id="infoContainer" class="py-8 px-4 max-w-6xl mx-auto reveal">
       <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#0F294A] rounded-2xl p-5 shadow-sm">
         <div class="flex items-center gap-2 mb-1">
@@ -165,7 +164,7 @@
       </div>
     </section>
 
-    <!-- 3. TENTANG BRIPASMA (3 PILAR UTAMA) -->
+    <!-- 3. TENTANG BRIPASMA -->
     <section id="tentang" class="py-14 px-4 max-w-6xl mx-auto reveal">
       <div class="text-center max-w-2xl mx-auto mb-10">
         <span class="text-xs font-bold uppercase tracking-wider text-[#DC2626]">Fokus Pembinaan</span>
@@ -190,32 +189,41 @@
       </div>
     </section>
 
-    <!-- 4. STRUKTUR KEPENGURUSAN INTI -->
+    <!-- 4. STRUKTUR KEPENGURUSAN (TERISI DINAMIS DARI DASHBOARD) -->
     <section id="struktur" class="py-14 px-4 max-w-6xl mx-auto reveal">
       <div class="text-center mb-10">
-        <span class="text-xs font-bold uppercase tracking-wider text-[#DC2626]">Organisasi</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#DC2626]">Organisasi & Pembina</span>
         <h2 class="text-3xl font-extrabold text-[#0F294A] mt-1">Struktur Pengurus Inti</h2>
+        <p id="strukturPeriode" class="text-xs text-slate-500 mt-1">Masa Bakti 2026 / 2027 • SMK Negeri Manonjaya</p>
       </div>
+      
+      <!-- Kartu Pembina Ekstrakurikuler -->
+      <div class="max-w-md mx-auto mb-6 p-5 rounded-2xl border-2 border-[#0F294A]/20 bg-blue-50/40 text-center">
+        <span class="text-[11px] font-bold text-[#DC2626] uppercase tracking-wider">Pembina Ekstrakurikuler</span>
+        <h4 id="dispPembina" class="font-extrabold text-[#0F294A] text-lg mt-1">Pembina BRIPASMA SMKN Manonjaya</h4>
+        <p class="text-xs text-slate-500 mt-0.5">Penanggung Jawab & Pembimbing Organisasi</p>
+      </div>
+
       <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-5 text-center">
-        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#0F294A] hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
-          <span class="text-[11px] font-bold text-[#DC2626] uppercase tracking-wider">Pimpinan Satuan</span>
-          <h4 class="font-extrabold text-[#0F294A] text-lg mt-1.5">Komandan Satuan</h4>
-          <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Koordinator Utama & Pengambil Kebijakan Satuan</p>
+        <div class="p-6 rounded-2xl border border-slate-200 bg-white hover:border-[#0F294A] hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+          <span class="text-[11px] font-bold text-[#DC2626] uppercase tracking-wider">Komandan Satuan</span>
+          <h4 id="dispKomandan" class="font-extrabold text-[#0F294A] text-lg mt-1.5">Belum Diatur</h4>
+          <p id="dispKomandanKelas" class="text-xs font-semibold text-slate-500 mt-1">Pimpinan Satuan</p>
         </div>
-        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#0F294A] hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
-          <span class="text-[11px] font-bold text-[#DC2626] uppercase tracking-wider">Administrasi & Arsip</span>
-          <h4 class="font-extrabold text-[#0F294A] text-lg mt-1.5">Sekretaris</h4>
-          <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Pendataan Capas, Absensi & Arsip Surat Resmi</p>
+        <div class="p-6 rounded-2xl border border-slate-200 bg-white hover:border-[#0F294A] hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+          <span class="text-[11px] font-bold text-[#DC2626] uppercase tracking-wider">Sekretaris</span>
+          <h4 id="dispSekretaris" class="font-extrabold text-[#0F294A] text-lg mt-1.5">Belum Diatur</h4>
+          <p id="dispSekretarisKelas" class="text-xs font-semibold text-slate-500 mt-1">Administrasi & Arsip</p>
         </div>
-        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#0F294A] hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
-          <span class="text-[11px] font-bold text-[#DC2626] uppercase tracking-wider">Keuangan</span>
-          <h4 class="font-extrabold text-[#0F294A] text-lg mt-1.5">Bendahara</h4>
-          <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Pengelolaan Kas & Transparansi Anggaran</p>
+        <div class="p-6 rounded-2xl border border-slate-200 bg-white hover:border-[#0F294A] hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+          <span class="text-[11px] font-bold text-[#DC2626] uppercase tracking-wider">Bendahara</span>
+          <h4 id="dispBendahara" class="font-extrabold text-[#0F294A] text-lg mt-1.5">Belum Diatur</h4>
+          <p id="dispBendaharaKelas" class="text-xs font-semibold text-slate-500 mt-1">Keuangan & Kas</p>
         </div>
-        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#0F294A] hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
-          <span class="text-[11px] font-bold text-[#DC2626] uppercase tracking-wider">Kepelatihan</span>
-          <h4 class="font-extrabold text-[#0F294A] text-lg mt-1.5">Divisi Pelatih</h4>
-          <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Materi Baris-Berbaris & Tata Upacara</p>
+        <div class="p-6 rounded-2xl border border-slate-200 bg-white hover:border-[#0F294A] hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+          <span class="text-[11px] font-bold text-[#DC2626] uppercase tracking-wider">Koord. Pelatih</span>
+          <h4 id="dispPelatih" class="font-extrabold text-[#0F294A] text-lg mt-1.5">Belum Diatur</h4>
+          <p id="dispPelatihKelas" class="text-xs font-semibold text-slate-500 mt-1">Divisi Kepelatihan</p>
         </div>
       </div>
     </section>
@@ -353,8 +361,14 @@
     </footer>
   </main>
 
+  <!-- ==================== TOMBOL MENGAMBANG WHATSAPP PANITIA ==================== -->
+  <a id="waFloatBtn" href="https://wa.me/6281234567890?text=Halo%20Panitia%20BRIPASMA%20SMKN%20Manonjaya,%20saya%20ingin%20bertanya%20seputar%20pendaftaran%20Paskibra." target="_blank" class="fixed bottom-20 md:bottom-6 right-4 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 text-white font-bold text-xs shadow-xl shadow-emerald-600/30 hover:bg-emerald-700 hover:-translate-y-0.5 active:scale-95 transition-all no-print">
+    <span class="text-base">💬</span>
+    <span>Tanya Panitia (WA)</span>
+  </a>
+
   <!-- ====================================================================== -->
-  <!-- VIEW 2: PORTAL PENGURUS (DASHBOARD LENGKAP)                            -->
+  <!-- VIEW 2: PORTAL PENGURUS (DASHBOARD LENGKAP + EXPORT EXCEL + STRUKTUR)  -->
   <!-- ====================================================================== -->
   <div id="viewPortal" class="hidden max-w-6xl mx-auto px-4 py-8">
     <div class="bg-[#0F294A] text-white rounded-3xl p-6 md:p-8 mb-6 shadow-lg">
@@ -386,19 +400,32 @@
       <button onclick="switchTab('absensi')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="absensi">Absensi Latihan</button>
       <button onclick="switchTab('galeri')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="galeri">Upload Galeri IG</button>
       <button onclick="switchTab('arsip')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="arsip">Arsip Sekretaris</button>
+      <button onclick="switchTab('pengurus')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="pengurus">Identitas Pengurus & WA</button>
       <button onclick="switchTab('info')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="info">Pengumuman</button>
     </div>
 
-    <!-- Tab Capas -->
+    <!-- Tab Capas + Tombol Download Excel -->
     <div id="tab-capas" class="tab-content bg-white border rounded-2xl p-6 overflow-x-auto shadow-sm">
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+        <h2 class="text-lg font-bold text-[#0F294A]">Database Calon Paskibra</h2>
+        <button onclick="exportCapasCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 active:scale-95 transition">
+          📥 Download Excel Capas (.CSV)
+        </button>
+      </div>
       <table class="w-full text-left text-sm">
         <thead class="bg-slate-50 border-b"><tr><th class="p-3">No. Reg</th><th class="p-3">Nama & Kelas</th><th class="p-3">Tinggi & Kesehatan</th><th class="p-3">WhatsApp</th><th class="p-3">Status</th></tr></thead>
         <tbody id="tableCapas"></tbody>
       </table>
     </div>
 
-    <!-- Tab Kas Bendahara -->
+    <!-- Tab Kas Bendahara + Tombol Download Excel -->
     <div id="tab-kas" class="tab-content hidden space-y-6">
+      <div class="flex justify-between items-center">
+        <h2 class="text-lg font-bold text-[#0F294A]">Buku Kas Organisasi</h2>
+        <button onclick="exportKasCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 active:scale-95 transition">
+          📥 Download Laporan Kas (.CSV)
+        </button>
+      </div>
       <form id="formKas" onsubmit="submitKas(event)" class="bg-white border rounded-2xl p-5 grid md:grid-cols-4 gap-3 shadow-sm">
         <input type="date" id="kTgl" required class="border rounded-xl p-2 text-sm">
         <input type="text" id="kKet" required placeholder="Keterangan Kas" class="border rounded-xl p-2 text-sm">
@@ -450,6 +477,61 @@
       </div>
     </div>
 
+    <!-- Tab Baru: Kelola Nama Pengurus & Nomor WA Narahubung -->
+    <div id="tab-pengurus" class="tab-content hidden bg-white border rounded-2xl p-6 shadow-sm">
+      <h2 class="text-lg font-bold text-[#0F294A] mb-1">Identitas Pengurus Inti & Nomor WA Panitia</h2>
+      <p class="text-xs text-slate-500 mb-5">Data ini akan tampil otomatis di bagian Struktur Organisasi halaman depan dan tombol WhatsApp.</p>
+      <form id="formPengurus" onsubmit="submitPengurus(event)" class="space-y-4">
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="text-xs font-bold text-slate-600">Periode Kepengurusan</label>
+            <input type="text" id="pPeriode" placeholder="Masa Bakti 2026 / 2027" class="w-full border rounded-xl p-2.5 text-sm mt-1">
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600">Nomor WhatsApp Panitia https://wa.me/6285793736373</label>
+            <input type="text" id="pWa" placeholder="Contoh: 6281234567890" class="w-full border rounded-xl p-2.5 text-sm mt-1">
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-600">Nama Pembina Ekstrakurikuler</label>
+          <input type="text" id="pPembina" placeholder="Nama lengkap pembina beserta gelar" class="w-full border rounded-xl p-2.5 text-sm mt-1">
+        </div>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="text-xs font-bold text-slate-600">Nama Komandan Satuan & Kelas</label>
+            <div class="flex gap-2 mt-1">
+              <input type="text" id="pKomandan" placeholder="Nama Komandan" class="w-2/3 border rounded-xl p-2.5 text-sm">
+              <input type="text" id="pKomandanKls" placeholder="XI TJKT 1" class="w-1/3 border rounded-xl p-2.5 text-sm">
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600">Nama Sekretaris & Kelas</label>
+            <div class="flex gap-2 mt-1">
+              <input type="text" id="pSekretaris" placeholder="Nama Sekretaris" class="w-2/3 border rounded-xl p-2.5 text-sm">
+              <input type="text" id="pSekretarisKls" placeholder="XI MPLB 1" class="w-1/3 border rounded-xl p-2.5 text-sm">
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600">Nama Bendahara & Kelas</label>
+            <div class="flex gap-2 mt-1">
+              <input type="text" id="pBendahara" placeholder="Nama Bendahara" class="w-2/3 border rounded-xl p-2.5 text-sm">
+              <input type="text" id="pBendaharaKls" placeholder="XI AKL 1" class="w-1/3 border rounded-xl p-2.5 text-sm">
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600">Nama Koordinator Pelatih & Kelas</label>
+            <div class="flex gap-2 mt-1">
+              <input type="text" id="pPelatih" placeholder="Nama Koord. Pelatih" class="w-2/3 border rounded-xl p-2.5 text-sm">
+              <input type="text" id="pPelatihKls" placeholder="XI TO 1" class="w-1/3 border rounded-xl p-2.5 text-sm">
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="px-6 py-3 rounded-xl bg-[#0F294A] text-white font-bold text-sm hover:bg-blue-900 active:scale-95 transition">
+          Simpan Identitas Pengurus
+        </button>
+      </form>
+    </div>
+
     <!-- Tab Pengumuman -->
     <div id="tab-info" class="tab-content hidden space-y-6">
       <form id="formInfo" onsubmit="submitInfo(event)" class="bg-white border rounded-2xl p-5 space-y-3 shadow-sm">
@@ -472,7 +554,7 @@
   <!-- ==================== FIREBASE & INTERACTION SCRIPT ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, updateDoc, deleteDoc, setDoc, doc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDSts9UAfyVBiET_hqCkps2KdC9IpOzOsk",
@@ -488,6 +570,8 @@
     const db = getFirestore(app);
 
     let currentRole = null;
+    let cachedCapas = [];
+    let cachedKas = [];
     const PINS = { BENDAHARA: '1122', SEKRETARIS: '3344', KOMANDAN: '9999' };
 
     window.bukaLightbox = (url, kat, cap) => {
@@ -516,6 +600,7 @@
         document.getElementById('formAbsen').style.display = canSek ? 'grid' : 'none';
         document.getElementById('formGaleri').style.display = canSek ? 'grid' : 'none';
         document.getElementById('formArsip').style.display = canSek ? 'grid' : 'none';
+        document.getElementById('formPengurus').style.display = canSek ? 'block' : 'none';
         document.getElementById('formInfo').style.display = canSek ? 'block' : 'none';
         switchView('portal');
         if (role === 'BENDAHARA') switchTab('kas');
@@ -545,7 +630,29 @@
       });
     };
 
-    // Kompres gambar otomatis sebelum simpan agar lancar di Firestore tanpa server
+    // Export Excel (CSV) Helper
+    function downloadCSV(filename, rows) {
+      const csvContent = "data:text/csv;charset=utf-8," + rows.map(e => e.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const link = document.createElement("a");
+      link.setAttribute("href", encodeURI(csvContent));
+      link.setAttribute("download", filename);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    window.exportCapasCSV = () => {
+      const rows = [["No Registrasi", "Nama Lengkap", "Kelas", "Tinggi (cm)", "WhatsApp", "Riwayat Kesehatan", "Status"]];
+      cachedCapas.forEach(c => rows.push([c.noReg, c.nama, c.kelas, c.tinggi, c.wa, c.penyakit, c.status]));
+      downloadCSV("Data_Capas_BRIPASMA.csv", rows);
+    };
+
+    window.exportKasCSV = () => {
+      const rows = [["Tanggal", "Keterangan", "Jenis", "Nominal (Rp)"]];
+      cachedKas.forEach(k => rows.push([k.tgl, k.ket, k.jenis, k.nom]));
+      downloadCSV("Laporan_Kas_BRIPASMA.csv", rows);
+    };
+
     function compressImage(file) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -553,8 +660,7 @@
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            const maxW = 700;
-            const scale = Math.min(1, maxW / img.width);
+            const scale = Math.min(1, 700 / img.width);
             canvas.width = img.width * scale;
             canvas.height = img.height * scale;
             canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
@@ -650,6 +756,24 @@
       e.target.reset();
     };
 
+    window.submitPengurus = async (e) => {
+      e.preventDefault();
+      await setDoc(doc(db, 'pengaturan', 'struktur'), {
+        periode: document.getElementById('pPeriode').value || 'Masa Bakti 2026 / 2027',
+        wa: document.getElementById('pWa').value || '6281234567890',
+        pembina: document.getElementById('pPembina').value || 'Pembina BRIPASMA SMKN Manonjaya',
+        komandan: document.getElementById('pKomandan').value || 'Komandan Satuan',
+        komandanKls: document.getElementById('pKomandanKls').value || 'Pimpinan Satuan',
+        sekretaris: document.getElementById('pSekretaris').value || 'Sekretaris',
+        sekretarisKls: document.getElementById('pSekretarisKls').value || 'Administrasi & Arsip',
+        bendahara: document.getElementById('pBendahara').value || 'Bendahara',
+        bendaharaKls: document.getElementById('pBendaharaKls').value || 'Keuangan & Kas',
+        pelatih: document.getElementById('pPelatih').value || 'Koordinator Pelatih',
+        pelatihKls: document.getElementById('pPelatihKls').value || 'Divisi Kepelatihan'
+      });
+      alert('Identitas pengurus & nomor WA berhasil diperbarui!');
+    };
+
     window.submitInfo = async (e) => {
       e.preventDefault();
       await addDoc(collection(db, 'pengumuman'), {
@@ -663,7 +787,38 @@
     };
 
     // Listeners Real-Time
+    onSnapshot(doc(db, 'pengaturan', 'struktur'), snap => {
+      if (snap.exists()) {
+        const s = snap.data();
+        document.getElementById('strukturPeriode').textContent = s.periode + ' • SMK Negeri Manonjaya';
+        document.getElementById('dispPembina').textContent = s.pembina;
+        document.getElementById('dispKomandan').textContent = s.komandan;
+        document.getElementById('dispKomandanKelas').textContent = s.komandanKls;
+        document.getElementById('dispSekretaris').textContent = s.sekretaris;
+        document.getElementById('dispSekretarisKelas').textContent = s.sekretarisKls;
+        document.getElementById('dispBendahara').textContent = s.bendahara;
+        document.getElementById('dispBendaharaKelas').textContent = s.bendaharaKls;
+        document.getElementById('dispPelatih').textContent = s.pelatih;
+        document.getElementById('dispPelatihKelas').textContent = s.pelatihKls;
+        document.getElementById('waFloatBtn').href = `https://wa.me/${s.wa}?text=Halo%20Panitia%20BRIPASMA%20SMKN%20Manonjaya,%20saya%20ingin%20bertanya%20seputar%20pendaftaran%20Paskibra.`;
+        
+        // Isi form edit di dashboard
+        document.getElementById('pPeriode').value = s.periode;
+        document.getElementById('pWa').value = s.wa;
+        document.getElementById('pPembina').value = s.pembina;
+        document.getElementById('pKomandan').value = s.komandan;
+        document.getElementById('pKomandanKls').value = s.komandanKls;
+        document.getElementById('pSekretaris').value = s.sekretaris;
+        document.getElementById('pSekretarisKls').value = s.sekretarisKls;
+        document.getElementById('pBendahara').value = s.bendahara;
+        document.getElementById('pBendaharaKls').value = s.bendaharaKls;
+        document.getElementById('pPelatih').value = s.pelatih;
+        document.getElementById('pPelatihKls').value = s.pelatihKls;
+      }
+    });
+
     onSnapshot(query(collection(db, 'capas'), orderBy('createdAt', 'desc')), snap => {
+      cachedCapas = snap.docs.map(d => d.data());
       document.getElementById('statCapas').textContent = snap.size + ' Siswa';
       document.getElementById('tableCapas').innerHTML = snap.docs.map(d => {
         const c = d.data();
@@ -672,6 +827,7 @@
     });
 
     onSnapshot(query(collection(db, 'keuangan'), orderBy('createdAt', 'desc')), snap => {
+      cachedKas = snap.docs.map(d => d.data());
       let saldo = 0;
       document.getElementById('tableKas').innerHTML = snap.docs.map(d => {
         const k = d.data();
@@ -730,7 +886,6 @@
       }
     });
 
-    // ScrollSpy & Scroll Reveal
     const navLinks = document.querySelectorAll('.nav-link');
     const sections = document.querySelectorAll('section[id]');
     window.addEventListener('scroll', () => {
