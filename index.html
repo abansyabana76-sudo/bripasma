@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BRIPASMA — Brigade Paskibra SMKN Manonjaya (@paskibra.skema)</title>
-  <link rel="icon" type="image/jpeg" href="logo-bripasma.jpg?v=3">
+  <link rel="icon" type="image/jpeg" href="logo-bripasma.jpg?v=4">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,10 +18,28 @@
     }
     .reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
     .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* Font khusus dokumen surat resmi */
+    .font-surat, .font-surat * {
+      font-family: 'Times New Roman', Times, serif !important;
+    }
+
     @media print {
       body * { visibility: hidden; }
-      #kartuPeserta, #kartuPeserta * { visibility: visible; }
-      #kartuPeserta { position: fixed; left: 0; top: 0; width: 100%; border: 2px solid #0F294A; }
+      body.print-kartu #kartuPeserta, body.print-kartu #kartuPeserta * { visibility: visible; }
+      body.print-kartu #kartuPeserta { position: fixed; left: 0; top: 0; width: 100%; border: 2px solid #0F294A; }
+      
+      body.print-surat #areaCetakSurat, body.print-surat #areaCetakSurat * { visibility: visible; }
+      body.print-surat #areaCetakSurat {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 1.5cm 2cm;
+        border: none !important;
+        box-shadow: none !important;
+        background: white !important;
+      }
       .no-print { display: none !important; }
     }
   </style>
@@ -72,8 +90,8 @@
           <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Pilih Jabatan</label>
           <select id="loginRole" class="w-full border border-slate-300 rounded-xl p-3 text-sm font-bold text-[#0F294A]">
             <option value="BENDAHARA">Bendahara (Kelola Kas & Keuangan)</option>
-            <option value="SEKRETARIS">Sekretaris & Pelatih (Capas, Arsip & Galeri)</option>
-            <option value="KOMANDAN">Koordinator / Admin (Akses Penuh)</option>
+            <option value="SEKRETARIS">Sekretaris & PSDM (Capas, Surat, Arsip & Galeri)</option>
+            <option value="KOORDINATOR">Koordinator / Admin (Akses Penuh)</option>
           </select>
         </div>
         <div>
@@ -189,7 +207,7 @@
       </div>
     </section>
 
-    <!-- 4. STRUKTUR KEPENGURUSAN (TERISI DINAMIS DARI DASHBOARD) -->
+    <!-- 4. STRUKTUR KEPENGURUSAN -->
     <section id="struktur" class="py-14 px-4 max-w-6xl mx-auto reveal">
       <div class="text-center mb-10">
         <span class="text-xs font-bold uppercase tracking-wider text-[#DC2626]">Organisasi & Pembina</span>
@@ -197,7 +215,6 @@
         <p id="strukturPeriode" class="text-xs text-slate-500 mt-1">Masa Bakti 2026 / 2027 • SMK Negeri Manonjaya</p>
       </div>
       
-      <!-- Kartu Pembina Ekstrakurikuler -->
       <div class="max-w-md mx-auto mb-6 p-5 rounded-2xl border-2 border-[#0F294A]/20 bg-blue-50/40 text-center">
         <span class="text-[11px] font-bold text-[#DC2626] uppercase tracking-wider">Pembina Ekstrakurikuler</span>
         <h4 id="dispPembina" class="font-extrabold text-[#0F294A] text-lg mt-1">Pembina BRIPASMA SMKN Manonjaya</h4>
@@ -300,7 +317,7 @@
         </div>
         <div class="flex flex-wrap justify-between items-center gap-3 pt-3 border-t border-slate-100 no-print">
           <span class="text-xs text-emerald-700 font-bold">✓ Simpan/Screenshot kartu ini untuk seleksi perdana.</span>
-          <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-[#DC2626] text-white text-xs font-bold hover:bg-red-700 active:scale-95 transition">Cetak / Simpan PDF</button>
+          <button onclick="cetakMode('print-kartu')" class="px-4 py-2 rounded-xl bg-[#DC2626] text-white text-xs font-bold hover:bg-red-700 active:scale-95 transition">Cetak / Simpan PDF</button>
         </div>
       </div>
 
@@ -354,24 +371,24 @@
       <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
         <div>
           <p class="font-extrabold text-lg">BRIPASMA SMKN MANONJAYA</p>
-          <p class="text-blue-200 text-xs mt-1">Jl. Raya Tim. No.11, Cilangkap, Kec. Manonjaya, Kab. Tasikmalaya • IG: @paskibra.skema</p>
+          <p class="text-blue-200 text-xs mt-1">Jl. Raya Gunungtanjung Km. 2,5, Desa Margahayu, Kec. Manonjaya, Kab. Tasikmalaya, Jawa Barat 46197 • IG: @paskibra.skema</p>
         </div>
-        <p class="text-blue-200 text-xs">© 2026 Brigade Paskibra SMKN Manonjaya.</p>
+        <p class="text-blue-200 text-xs shrink-0">© 2026 Brigade Paskibra SMKN Manonjaya.</p>
       </div>
     </footer>
   </main>
 
   <!-- ==================== TOMBOL MENGAMBANG WHATSAPP PANITIA ==================== -->
-  <a id="waFloatBtn" href="https://wa.me/6281234567890?text=Halo%20Panitia%20BRIPASMA%20SMKN%20Manonjaya,%20saya%20ingin%20bertanya%20seputar%20pendaftaran%20Paskibra." target="_blank" class="fixed bottom-20 md:bottom-6 right-4 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 text-white font-bold text-xs shadow-xl shadow-emerald-600/30 hover:bg-emerald-700 hover:-translate-y-0.5 active:scale-95 transition-all no-print">
+  <a id="waFloatBtn" href="https://wa.me/6285793736373?text=Halo%20Panitia%20BRIPASMA%20SMKN%20Manonjaya,%20saya%20ingin%20bertanya%20seputar%20pendaftaran%20Paskibra." target="_blank" class="fixed bottom-20 md:bottom-6 right-4 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 text-white font-bold text-xs shadow-xl shadow-emerald-600/30 hover:bg-emerald-700 hover:-translate-y-0.5 active:scale-95 transition-all no-print">
     <span class="text-base">💬</span>
     <span>Tanya Panitia (WA)</span>
   </a>
 
   <!-- ====================================================================== -->
-  <!-- VIEW 2: PORTAL PENGURUS (DASHBOARD LENGKAP + EXPORT EXCEL + STRUKTUR)  -->
+  <!-- VIEW 2: PORTAL PENGURUS (LENGKAP DENGAN GENERATOR SURAT RESMI)         -->
   <!-- ====================================================================== -->
   <div id="viewPortal" class="hidden max-w-6xl mx-auto px-4 py-8">
-    <div class="bg-[#0F294A] text-white rounded-3xl p-6 md:p-8 mb-6 shadow-lg">
+    <div class="bg-[#0F294A] text-white rounded-3xl p-6 md:p-8 mb-6 shadow-lg no-print">
       <div class="flex flex-wrap justify-between items-center gap-4 mb-6 pb-6 border-b border-blue-800/70">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-red-400">Sistem Manajemen Internal</span>
@@ -394,17 +411,18 @@
       </div>
     </div>
 
-    <div class="flex gap-2 border-b border-slate-200 mb-6 overflow-x-auto text-sm font-bold">
+    <div class="flex gap-2 border-b border-slate-200 mb-6 overflow-x-auto text-sm font-bold no-print">
       <button onclick="switchTab('capas')" class="tab-btn px-4 py-3 border-b-2 border-[#DC2626] text-[#0F294A] whitespace-nowrap" data-tab="capas">Data Capas</button>
+      <button onclick="switchTab('surat')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="surat">Buat Surat Resmi</button>
+      <button onclick="switchTab('arsip')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="arsip">Arsip Sekretaris</button>
       <button onclick="switchTab('kas')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="kas">Rekap Kas Bendahara</button>
       <button onclick="switchTab('absensi')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="absensi">Absensi Latihan</button>
       <button onclick="switchTab('galeri')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="galeri">Upload Galeri IG</button>
-      <button onclick="switchTab('arsip')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="arsip">Arsip Sekretaris</button>
       <button onclick="switchTab('pengurus')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="pengurus">Identitas Pengurus & WA</button>
       <button onclick="switchTab('info')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="info">Pengumuman</button>
     </div>
 
-    <!-- Tab Capas + Tombol Download Excel -->
+    <!-- Tab Capas -->
     <div id="tab-capas" class="tab-content bg-white border rounded-2xl p-6 overflow-x-auto shadow-sm">
       <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
         <h2 class="text-lg font-bold text-[#0F294A]">Database Calon Paskibra</h2>
@@ -418,7 +436,171 @@
       </table>
     </div>
 
-    <!-- Tab Kas Bendahara + Tombol Download Excel -->
+    <!-- ==================== TAB BARU: GENERATOR SURAT RESMI ==================== -->
+    <div id="tab-surat" class="tab-content hidden">
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <!-- Panel Kiri: Form Pengisian Surat -->
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3.5 no-print">
+          <div>
+            <span class="text-[11px] font-bold uppercase text-[#DC2626]">Sekretaris Digital</span>
+            <h2 class="text-lg font-extrabold text-[#0F294A]">Generator Surat Resmi</h2>
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-slate-600">Pilih Template Cepat</label>
+            <select id="sTemplate" onchange="applySuratTemplate()" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm font-bold text-[#0F294A] mt-1">
+              <option value="dispensasi">Surat Permohonan Dispensasi</option>
+              <option value="sarpras">Surat Peminjaman Sarpras / Lapangan</option>
+              <option value="undangan">Surat Undangan Rapat / Kumpul</option>
+              <option value="ortu">Surat Pemberitahuan / Izin Orang Tua</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-xs font-bold text-slate-600">Nomor Surat</label>
+              <input type="text" id="sNomor" oninput="updateSuratPreview()" value="001/BRIPASMA-SKEMA/XII/2026" class="w-full border rounded-xl p-2 text-xs font-mono mt-1">
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-600">Lampiran</label>
+              <input type="text" id="sLampiran" oninput="updateSuratPreview()" value="1 (Satu) Berkas" class="w-full border rounded-xl p-2 text-xs mt-1">
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-slate-600">Perihal / Hal</label>
+            <input type="text" id="sPerihal" oninput="updateSuratPreview()" class="w-full border rounded-xl p-2 text-sm font-semibold mt-1">
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-slate-600">Tujuan Surat (Kepada Yth.)</label>
+            <input type="text" id="sTujuan" oninput="updateSuratPreview()" class="w-full border rounded-xl p-2 text-sm mt-1">
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-slate-600">Tanggal Surat (Manonjaya, ...)</label>
+            <input type="text" id="sTanggal" oninput="updateSuratPreview()" value="12 Desember 2026" class="w-full border rounded-xl p-2 text-sm mt-1">
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-slate-600">Paragraf Pembuka</label>
+            <textarea id="sPembuka" oninput="updateSuratPreview()" rows="3" class="w-full border rounded-xl p-2 text-xs mt-1"></textarea>
+          </div>
+
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+            <span class="text-[11px] font-bold uppercase text-[#0F294A] block">Detail Pelaksanaan Kegiatan</span>
+            <input type="text" id="sHariTgl" oninput="updateSuratPreview()" placeholder="Hari / Tanggal Kegiatan" class="w-full border bg-white rounded-lg p-2 text-xs">
+            <input type="text" id="sWaktu" oninput="updateSuratPreview()" placeholder="Waktu (Contoh: 07.00 WIB s.d. Selesai)" class="w-full border bg-white rounded-lg p-2 text-xs">
+            <input type="text" id="sTempat" oninput="updateSuratPreview()" placeholder="Tempat Kegiatan" class="w-full border bg-white rounded-lg p-2 text-xs">
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-slate-600">Paragraf Penutup</label>
+            <textarea id="sPenutup" oninput="updateSuratPreview()" rows="2" class="w-full border rounded-xl p-2 text-xs mt-1"></textarea>
+          </div>
+
+          <div class="pt-2 flex flex-col gap-2">
+            <button onclick="cetakMode('print-surat')" class="w-full py-3 rounded-xl bg-[#DC2626] text-white font-bold text-sm hover:bg-red-700 active:scale-95 transition shadow-md">
+              🖨️ Cetak Surat / Simpan PDF (A4)
+            </button>
+            <button onclick="simpanLogSurat()" class="w-full py-2.5 rounded-xl bg-[#0F294A] text-white font-bold text-xs hover:bg-blue-900 active:scale-95 transition">
+              📁 Catat ke Riwayat Arsip Surat Keluar
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel Kanan: Live Preview Kertas Surat A4 -->
+        <div class="lg:col-span-7 overflow-x-auto">
+          <div id="areaCetakSurat" class="font-surat bg-white border border-slate-300 shadow-lg p-8 md:p-12 min-w-[620px] text-black leading-relaxed text-[12pt]">
+            
+            <!-- KOP SURAT RESMI -->
+            <div class="flex items-center justify-between gap-4 pb-3 border-b-4 border-double border-black">
+              <img src="logo-bripasma.jpg" alt="Logo" class="w-20 h-20 object-contain">
+              <div class="text-center flex-1 leading-tight">
+                <p class="text-[11pt] font-bold uppercase tracking-wide">Pemerintah Daerah Provinsi Jawa Barat</p>
+                <p class="text-[11pt] font-bold uppercase">Dinas Pendidikan • SMK Negeri Manonjaya</p>
+                <h2 class="text-[15pt] font-extrabold uppercase tracking-wider mt-0.5">BRIGADE PASKIBRA (BRIPASMA)</h2>
+                <p class="text-[9.5pt] mt-1">Jl. Raya Gunungtanjung Km. 2,5, Desa Margahayu, Kec. Manonjaya, Kab. Tasikmalaya, Jawa Barat 46197</p>
+                <p class="text-[9pt] italic">Instagram: @paskibra.skema • Email: bripasma.skema@gmail.com</p>
+              </div>
+              <div class="w-16"></div>
+            </div>
+
+            <!-- TANGGAL & NOMOR SURAT -->
+            <div class="mt-5 flex justify-between items-start text-[11.5pt]">
+              <table class="leading-snug">
+                <tr><td class="w-24">Nomor</td><td class="w-4">:</td><td id="prevNomor" class="font-bold">001/BRIPASMA-SKEMA/XII/2026</td></tr>
+                <tr><td>Lampiran</td><td>:</td><td id="prevLampiran">1 (Satu) Berkas</td></tr>
+                <tr><td>Perihal</td><td>:</td><td id="prevPerihal" class="font-bold underline">Permohonan Dispensasi Siswa</td></tr>
+              </table>
+              <p>Manonjaya, <span id="prevTanggal">12 Desember 2026</span></p>
+            </div>
+
+            <!-- TUJUAN SURAT -->
+            <div class="mt-6 text-[11.5pt] leading-snug">
+              <p>Kepada Yth.</p>
+              <p id="prevTujuan" class="font-bold">Wakil Kepala Sekolah Bidang Kesiswaan SMKN Manonjaya</p>
+              <p>di Tempat</p>
+            </div>
+
+            <!-- ISI SURAT -->
+            <div class="mt-6 text-[11.5pt] text-justify space-y-3">
+              <p><i>Assalamu’alaikum Warahmatullahi Wabarakatuh,</i></p>
+              <p id="prevPembuka" class="indent-8"></p>
+
+              <table class="ml-8 my-3 leading-snug">
+                <tr><td class="w-36">Hari / Tanggal</td><td class="w-4">:</td><td id="prevHariTgl" class="font-bold"></td></tr>
+                <tr><td>Waktu</td><td>:</td><td id="prevWaktu"></td></tr>
+                <tr><td>Tempat</td><td>:</td><td id="prevTempat"></td></tr>
+              </table>
+
+              <p id="prevPenutup" class="indent-8"></p>
+              <p><i>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</i></p>
+            </div>
+
+            <!-- KOLOM TANDA TANGAN PENGURUS & PEMBINA -->
+            <div class="mt-10 text-[11.5pt]">
+              <div class="grid grid-cols-2 text-center">
+                <div>
+                  <p>Koordinator Satuan,</p>
+                  <div class="h-20"></div>
+                  <p id="prevTtdKoordinator" class="font-bold underline uppercase">KOORDINATOR SATUAN</p>
+                </div>
+                <div>
+                  <p>Sekretaris,</p>
+                  <div class="h-20"></div>
+                  <p id="prevTtdSekretaris" class="font-bold underline uppercase">SEKRETARIS</p>
+                </div>
+              </div>
+
+              <div class="mt-6 text-center">
+                <p>Mengetahui,</p>
+                <p>Pembina Ekstrakurikuler BRIPASMA</p>
+                <div class="h-20"></div>
+                <p id="prevTtdPembina" class="font-bold underline">Pembina BRIPASMA SMKN Manonjaya</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Arsip Sekretaris -->
+    <div id="tab-arsip" class="tab-content hidden space-y-6">
+      <form id="formArsip" onsubmit="submitArsip(event)" class="bg-white border rounded-2xl p-5 grid md:grid-cols-5 gap-3 shadow-sm">
+        <input type="text" id="aNo" required placeholder="No. Surat (001/BRIPASMA)" class="border rounded-xl p-2 text-xs">
+        <input type="text" id="aJudul" required placeholder="Judul / Perihal Dokumen" class="border rounded-xl p-2 text-sm">
+        <select id="aKat" class="border rounded-xl p-2 text-xs font-bold"><option>Surat Masuk</option><option>Surat Keluar</option><option>Proposal</option><option>Notulen Rapat</option><option>LPJ / Laporan</option></select>
+        <input type="url" id="aLink" placeholder="Link Google Drive / PDF (Opsional)" class="border rounded-xl p-2 text-sm">
+        <button type="submit" class="rounded-xl bg-[#0F294A] text-white font-bold text-xs py-2.5">+ Simpan Arsip</button>
+      </form>
+      <div class="bg-white border rounded-2xl overflow-x-auto shadow-sm">
+        <table class="w-full text-left text-sm"><thead class="bg-slate-50 border-b"><tr><th class="p-3">No. Surat</th><th class="p-3">Judul</th><th class="p-3">Kategori</th><th class="p-3 text-right">Berkas</th></tr></thead><tbody id="tableArsip"></tbody></table>
+      </div>
+    </div>
+
+    <!-- Tab Kas Bendahara -->
     <div id="tab-kas" class="tab-content hidden space-y-6">
       <div class="flex justify-between items-center">
         <h2 class="text-lg font-bold text-[#0F294A]">Buku Kas Organisasi</h2>
@@ -463,24 +645,10 @@
       <div id="adminGaleriList" class="grid sm:grid-cols-3 gap-4"></div>
     </div>
 
-    <!-- Tab Arsip Sekretaris -->
-    <div id="tab-arsip" class="tab-content hidden space-y-6">
-      <form id="formArsip" onsubmit="submitArsip(event)" class="bg-white border rounded-2xl p-5 grid md:grid-cols-5 gap-3 shadow-sm">
-        <input type="text" id="aNo" required placeholder="No. Surat (001/BRIPASMA)" class="border rounded-xl p-2 text-xs">
-        <input type="text" id="aJudul" required placeholder="Judul / Perihal Dokumen" class="border rounded-xl p-2 text-sm">
-        <select id="aKat" class="border rounded-xl p-2 text-xs font-bold"><option>Surat Masuk</option><option>Surat Keluar</option><option>Proposal</option><option>Notulen Rapat</option><option>LPJ / Laporan</option></select>
-        <input type="url" id="aLink" required placeholder="Link File Google Drive / PDF" class="border rounded-xl p-2 text-sm">
-        <button type="submit" class="rounded-xl bg-[#0F294A] text-white font-bold text-xs py-2.5">+ Simpan Arsip</button>
-      </form>
-      <div class="bg-white border rounded-2xl overflow-x-auto shadow-sm">
-        <table class="w-full text-left text-sm"><thead class="bg-slate-50 border-b"><tr><th class="p-3">No. Surat</th><th class="p-3">Judul</th><th class="p-3">Kategori</th><th class="p-3 text-right">Berkas</th></tr></thead><tbody id="tableArsip"></tbody></table>
-      </div>
-    </div>
-
-    <!-- Tab Baru: Kelola Nama Pengurus & Nomor WA Narahubung -->
+    <!-- Tab Identitas Pengurus & Nomor WA -->
     <div id="tab-pengurus" class="tab-content hidden bg-white border rounded-2xl p-6 shadow-sm">
       <h2 class="text-lg font-bold text-[#0F294A] mb-1">Identitas Pengurus Inti & Nomor WA Panitia</h2>
-      <p class="text-xs text-slate-500 mb-5">Data ini akan tampil otomatis di bagian Struktur Organisasi halaman depan dan tombol WhatsApp.</p>
+      <p class="text-xs text-slate-500 mb-5">Data ini akan tampil otomatis di Struktur Organisasi halaman depan, tombol WhatsApp, dan tanda tangan Generator Surat Resmi.</p>
       <form id="formPengurus" onsubmit="submitPengurus(event)" class="space-y-4">
         <div class="grid md:grid-cols-2 gap-4">
           <div>
@@ -488,8 +656,8 @@
             <input type="text" id="pPeriode" placeholder="Masa Bakti 2026 / 2027" class="w-full border rounded-xl p-2.5 text-sm mt-1">
           </div>
           <div>
-            <label class="text-xs font-bold text-slate-600">Nomor WhatsApp Panitia https://wa.me/6285793736373</label>
-            <input type="text" id="pWa" placeholder="Contoh: 6281234567890" class="w-full border rounded-xl p-2.5 text-sm mt-1">
+            <label class="text-xs font-bold text-slate-600">Nomor WhatsApp Panitia (Awali 62)</label>
+            <input type="text" id="pWa" value="6285793736373" class="w-full border rounded-xl p-2.5 text-sm mt-1">
           </div>
         </div>
         <div>
@@ -521,7 +689,7 @@
           <div>
             <label class="text-xs font-bold text-slate-600">Nama Koordinator PSDM & Kelas</label>
             <div class="flex gap-2 mt-1">
-              <input type="text" id="pPelatih" placeholder="Nama Koord. Pelatih" class="w-2/3 border rounded-xl p-2.5 text-sm">
+              <input type="text" id="pPelatih" placeholder="Nama Koord. PSDM" class="w-2/3 border rounded-xl p-2.5 text-sm">
               <input type="text" id="pPelatihKls" placeholder="XI TO 1" class="w-1/3 border rounded-xl p-2.5 text-sm">
             </div>
           </div>
@@ -573,6 +741,96 @@
     let cachedCapas = [];
     let cachedKas = [];
     const PINS = { BENDAHARA: '1122', SEKRETARIS: '3344', KOORDINATOR: '9999' };
+
+    // Fungsi Cetak Selektif (Kartu Peserta vs Surat Resmi A4)
+    window.cetakMode = (mode) => {
+      document.body.classList.remove('print-kartu', 'print-surat');
+      document.body.classList.add(mode);
+      window.print();
+    };
+
+    // Template Surat Otomatis
+    const TEMPLATES_SURAT = {
+      dispensasi: {
+        perihal: "Permohonan Dispensasi Siswa",
+        tujuan: "Wakil Kepala Sekolah Bidang Kesiswaan / Guru Piket SMKN Manonjaya",
+        pembuka: "Dengan hormat, sehubungan dengan akan dilaksanakannya kegiatan latihan intensif dan persiapan pasukan pengibar bendera Brigade Paskibra (BRIPASMA) SMK Negeri Manonjaya, kami memohon izin dispensasi bagi anggota yang tercantum pada lampiran surat ini pada:",
+        hariTgl: "Sabtu, 19 Desember 2026",
+        waktu: "07.30 WIB s.d. Selesai",
+        tempat: "Lapangan Utama SMK Negeri Manonjaya",
+        penutup: "Demikian surat permohonan dispensasi ini kami sampaikan. Atas perhatian dan izin yang Bapak/Ibu berikan, kami ucapkan terima kasih."
+      },
+      sarpras: {
+        perihal: "Permohonan Peminjaman Sarana & Prasarana",
+        tujuan: "Wakil Kepala Sekolah Bidang Sarana & Prasarana SMKN Manonjaya",
+        pembuka: "Dengan hormat, dalam rangka mendukung kelancaran kegiatan latihan rutin dan tata upacara Brigade Paskibra (BRIPASMA) SMK Negeri Manonjaya, kami bermaksud meminjam sarana berupa 1 (satu) set Sound System dan Lapangan Utama pada:",
+        hariTgl: "Sabtu, 19 Desember 2026",
+        waktu: "14.30 WIB s.d. 17.00 WIB",
+        tempat: "Lapangan Utama SMK Negeri Manonjaya",
+        penutup: "Kami bertanggung jawab penuh atas keamanan dan kebersihan sarana yang dipinjam. Atas perhatian dan bantuannya, kami ucapkan terima kasih."
+      },
+      undangan: {
+        perihal: "Undangan Rapat Koordinasi Pengurus & Anggota",
+        tujuan: "Seluruh Pengurus dan Anggota BRIPASMA SMKN Manonjaya",
+        pembuka: "Dengan hormat, mengharap kehadiran rekan-rekan pengurus dan anggota Brigade Paskibra (BRIPASMA) SMK Negeri Manonjaya dalam agenda rapat evaluasi latihan dan persiapan program kerja yang akan dilaksanakan pada:",
+        hariTgl: "Rabu, 16 Desember 2026",
+        waktu: "15.15 WIB s.d. Selesai",
+        tempat: "Ruang Kelas X / Sekretariat BRIPASMA SMKN Manonjaya",
+        penutup: "Mengingat pentingnya agenda rapat tersebut, dimohon kehadiran seluruh anggota tepat pada waktunya. Atas perhatiannya kami ucapkan terima kasih."
+      },
+      ortu: {
+        perihal: "Pemberitahuan & Permohonan Izin Orang Tua / Wali",
+        tujuan: "Bapak / Ibu Orang Tua / Wali Siswa Anggota BRIPASMA",
+        pembuka: "Dengan hormat, memberitahukan bahwa Brigade Paskibra (BRIPASMA) SMK Negeri Manonjaya akan mengadakan kegiatan Pendidikan dan Latihan Dasar (DIKLAT) pembentukan karakter anggota baru yang insyaAllah akan dilaksanakan pada:",
+        hariTgl: "Sabtu - Minggu, 26 - 27 Desember 2026",
+        waktu: "07.00 WIB s.d. Selesai",
+        tempat: "Lingkungan Kampus SMK Negeri Manonjaya",
+        penutup: "Sehubungan dengan hal tersebut, kami memohon izin kepada Bapak/Ibu Orang Tua/Wali agar putra/putrinya dapat mengikuti kegiatan dimaksud. Atas perhatian dan dukungannya kami ucapkan terima kasih."
+      }
+    };
+
+    window.applySuratTemplate = () => {
+      const key = document.getElementById('sTemplate').value;
+      const t = TEMPLATES_SURAT[key];
+      document.getElementById('sPerihal').value = t.perihal;
+      document.getElementById('sTujuan').value = t.tujuan;
+      document.getElementById('sPembuka').value = t.pembuka;
+      document.getElementById('sHariTgl').value = t.hariTgl;
+      document.getElementById('sWaktu').value = t.waktu;
+      document.getElementById('sTempat').value = t.tempat;
+      document.getElementById('sPenutup').value = t.penutup;
+      updateSuratPreview();
+    };
+
+    window.updateSuratPreview = () => {
+      document.getElementById('prevNomor').textContent = document.getElementById('sNomor').value;
+      document.getElementById('prevLampiran').textContent = document.getElementById('sLampiran').value;
+      document.getElementById('prevPerihal').textContent = document.getElementById('sPerihal').value;
+      document.getElementById('prevTujuan').textContent = document.getElementById('sTujuan').value;
+      document.getElementById('prevTanggal').textContent = document.getElementById('sTanggal').value;
+      document.getElementById('prevPembuka').textContent = document.getElementById('sPembuka').value;
+      document.getElementById('prevHariTgl').textContent = document.getElementById('sHariTgl').value;
+      document.getElementById('prevWaktu').textContent = document.getElementById('sWaktu').value;
+      document.getElementById('prevTempat').textContent = document.getElementById('sTempat').value;
+      document.getElementById('prevPenutup').textContent = document.getElementById('sPenutup').value;
+    };
+
+    window.simpanLogSurat = async () => {
+      if (currentRole !== 'SEKRETARIS' && currentRole !== 'KOORDINATOR') return alert('Khusus Sekretaris / Koordinator!');
+      const no = document.getElementById('sNomor').value;
+      const judul = document.getElementById('sPerihal').value + ' (' + document.getElementById('sTanggal').value + ')';
+      await addDoc(collection(db, 'arsip'), {
+        no,
+        judul,
+        kat: 'Surat Keluar',
+        link: '',
+        createdAt: Date.now()
+      });
+      alert('Nomor surat berhasil dicatat ke tab Arsip Sekretaris!');
+    };
+
+    // Inisialisasi template pertama saat halaman dimuat
+    applySuratTemplate();
 
     window.bukaLightbox = (url, kat, cap) => {
       document.getElementById('lightboxImg').src = url;
@@ -630,7 +888,6 @@
       });
     };
 
-    // Export Excel (CSV) Helper
     function downloadCSV(filename, rows) {
       const csvContent = "data:text/csv;charset=utf-8," + rows.map(e => e.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
       const link = document.createElement("a");
@@ -698,7 +955,7 @@
     };
 
     window.updateStatusCapas = async (id, val) => {
-      if (currentRole !== 'SEKRETARIS' && currentRole !== 'KOMANDAN') return alert('Khusus Sekretaris/Pelatih!');
+      if (currentRole !== 'SEKRETARIS' && currentRole !== 'KOORDINATOR') return alert('Khusus Sekretaris / Koordinator!');
       await updateDoc(doc(db, 'capas', id), { status: val });
     };
 
@@ -750,7 +1007,7 @@
         no: document.getElementById('aNo').value,
         judul: document.getElementById('aJudul').value,
         kat: document.getElementById('aKat').value,
-        link: document.getElementById('aLink').value,
+        link: document.getElementById('aLink').value || '',
         createdAt: Date.now()
       });
       e.target.reset();
@@ -760,18 +1017,18 @@
       e.preventDefault();
       await setDoc(doc(db, 'pengaturan', 'struktur'), {
         periode: document.getElementById('pPeriode').value || 'Masa Bakti 2026 / 2027',
-        wa: document.getElementById('pWa').value || '6281234567890',
+        wa: document.getElementById('pWa').value || '6285793736373',
         pembina: document.getElementById('pPembina').value || 'Pembina BRIPASMA SMKN Manonjaya',
-        komandan: document.getElementById('pKomandan').value || 'Komandan Satuan',
+        komandan: document.getElementById('pKomandan').value || 'Koordinator Satuan',
         komandanKls: document.getElementById('pKomandanKls').value || 'Pimpinan Satuan',
         sekretaris: document.getElementById('pSekretaris').value || 'Sekretaris',
         sekretarisKls: document.getElementById('pSekretarisKls').value || 'Administrasi & Arsip',
         bendahara: document.getElementById('pBendahara').value || 'Bendahara',
         bendaharaKls: document.getElementById('pBendaharaKls').value || 'Keuangan & Kas',
-        pelatih: document.getElementById('pPelatih').value || 'Koordinator Pelatih',
+        pelatih: document.getElementById('pPelatih').value || 'Koordinator PSDM',
         pelatihKls: document.getElementById('pPelatihKls').value || 'Divisi Kepelatihan'
       });
-      alert('Identitas pengurus & nomor WA berhasil diperbarui!');
+      alert('Identitas pengurus, tanda tangan surat & nomor WA berhasil diperbarui!');
     };
 
     window.submitInfo = async (e) => {
@@ -801,6 +1058,11 @@
         document.getElementById('dispPelatih').textContent = s.pelatih;
         document.getElementById('dispPelatihKelas').textContent = s.pelatihKls;
         document.getElementById('waFloatBtn').href = `https://wa.me/${s.wa}?text=Halo%20Panitia%20BRIPASMA%20SMKN%20Manonjaya,%20saya%20ingin%20bertanya%20seputar%20pendaftaran%20Paskibra.`;
+
+        // Sinkronisasi otomatis ke Tanda Tangan Generator Surat
+        document.getElementById('prevTtdKoordinator').textContent = s.komandan;
+        document.getElementById('prevTtdSekretaris').textContent = s.sekretaris;
+        document.getElementById('prevTtdPembina').textContent = s.pembina;
         
         // Isi form edit di dashboard
         document.getElementById('pPeriode').value = s.periode;
@@ -848,7 +1110,8 @@
       document.getElementById('statArsip').textContent = snap.size + ' Berkas';
       document.getElementById('tableArsip').innerHTML = snap.docs.map(d => {
         const a = d.data();
-        return `<tr class="border-b"><td class="p-3 font-mono text-xs font-bold text-[#0F294A]">${a.no}</td><td class="p-3 font-semibold">${a.judul}</td><td class="p-3"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-[#0F294A]">${a.kat}</span></td><td class="p-3 text-right"><a href="${a.link}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Buka Berkas ↗</a></td></tr>`;
+        const btnFile = a.link ? `<a href="${a.link}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Buka Berkas ↗</a>` : `<span class="text-xs text-slate-400 italic">Log Surat</span>`;
+        return `<tr class="border-b"><td class="p-3 font-mono text-xs font-bold text-[#0F294A]">${a.no}</td><td class="p-3 font-semibold">${a.judul}</td><td class="p-3"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-[#0F294A]">${a.kat}</span></td><td class="p-3 text-right">${btnFile}</td></tr>`;
       }).join('');
     });
 
