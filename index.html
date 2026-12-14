@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BRIPASMA — Brigade Paskibra SMKN Manonjaya (@paskibra.skema)</title>
-  <link rel="icon" type="image/jpeg" href="logo-bripasma.jpg?v=5">
+  <link rel="icon" type="image/jpeg" href="logo-bripasma.jpg?v=6">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,7 +52,7 @@
   <!-- ==================== NAVBAR INTERAKTIF ==================== -->
   <nav id="mainNavbar" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300 no-print">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-      <a href="#" onclick="switchView('public')" class="flex items-center gap-3 group active:scale-95 transition-transform">
+      <a href="#" onclick="navToSection(event, 'top')" class="flex items-center gap-3 group active:scale-95 transition-transform">
         <div class="w-11 h-11 rounded-xl bg-black p-1 flex items-center justify-center shadow-md border-2 border-[#0F294A] group-hover:border-[#DC2626] transition-colors overflow-hidden">
           <img src="logo-bripasma.jpg" alt="Logo BRIPASMA" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300">
         </div>
@@ -62,11 +62,12 @@
         </div>
       </a>
 
-      <div id="publicMenu" class="hidden md:flex items-center gap-2 text-sm font-bold">
-        <a href="#tentang" class="nav-link px-3.5 py-2 rounded-xl text-slate-600 hover:text-[#0F294A] hover:bg-slate-100 active:scale-95 transition-all">Tentang</a>
-        <a href="#struktur" class="nav-link px-3.5 py-2 rounded-xl text-slate-600 hover:text-[#0F294A] hover:bg-slate-100 active:scale-95 transition-all">Struktur</a>
-        <a href="#galeri" class="nav-link px-3.5 py-2 rounded-xl text-slate-600 hover:text-[#0F294A] hover:bg-slate-100 active:scale-95 transition-all">Galeri</a>
-        <a href="#faq" class="nav-link px-3.5 py-2 rounded-xl text-slate-600 hover:text-[#0F294A] hover:bg-slate-100 active:scale-95 transition-all">Informasi</a>
+      <div id="publicMenu" class="hidden md:flex items-center gap-1.5 text-sm font-bold">
+        <a href="#petugas-upacara" onclick="navToSection(event, 'petugas-upacara')" class="nav-link px-3 py-2 rounded-xl text-slate-600 hover:text-[#0F294A] hover:bg-slate-100 transition-all">Petugas Upacara</a>
+        <a href="#direktori-capas" onclick="navToSection(event, 'direktori-capas')" class="nav-link px-3 py-2 rounded-xl text-slate-600 hover:text-[#0F294A] hover:bg-slate-100 transition-all">Data Capas</a>
+        <a href="#struktur" onclick="navToSection(event, 'struktur')" class="nav-link px-3 py-2 rounded-xl text-slate-600 hover:text-[#0F294A] hover:bg-slate-100 transition-all">Struktur</a>
+        <a href="#galeri" onclick="navToSection(event, 'galeri')" class="nav-link px-3 py-2 rounded-xl text-slate-600 hover:text-[#0F294A] hover:bg-slate-100 transition-all">Galeri</a>
+        <a href="#faq" onclick="navToSection(event, 'faq')" class="nav-link px-3 py-2 rounded-xl text-slate-600 hover:text-[#0F294A] hover:bg-slate-100 transition-all">Info</a>
       </div>
 
       <div id="authButtons" class="flex items-center gap-2.5">
@@ -92,7 +93,7 @@
           <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Pilih Jabatan</label>
           <select id="loginRole" class="w-full border border-slate-300 rounded-xl p-3 text-sm font-bold text-[#0F294A]">
             <option value="BENDAHARA">Bendahara (Kelola Kas & Keuangan)</option>
-            <option value="SEKRETARIS">Sekretaris & PSDM (Data Capas, Surat & Arsip)</option>
+            <option value="SEKRETARIS">Sekretaris & PSDM (Kelola Capas, Absen & Surat)</option>
             <option value="KOORDINATOR">Koordinator / Admin (Akses Penuh)</option>
           </select>
         </div>
@@ -111,7 +112,7 @@
   <div id="modalEditCapas" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-t-4 border-[#0F294A]">
       <div class="flex justify-between items-center mb-4">
-        <h3 class="text-lg font-extrabold text-[#0F294A]">Edit Biodata Capas / Anggota</h3>
+        <h3 class="text-lg font-extrabold text-[#0F294A]">Edit Data Capas</h3>
         <button onclick="document.getElementById('modalEditCapas').classList.add('hidden')" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-500 font-bold">✕</button>
       </div>
       <form onsubmit="simpanEditCapas(event)" class="space-y-3">
@@ -126,16 +127,27 @@
             <input type="text" id="editCKelas" required class="w-full border rounded-xl p-2.5 text-sm mt-1">
           </div>
           <div>
+            <label class="text-xs font-bold text-slate-600">Pleton / Regu</label>
+            <select id="editCPleton" class="w-full border rounded-xl p-2.5 text-sm mt-1 font-bold">
+              <option>Pleton 1</option>
+              <option>Pleton 2</option>
+              <option>Pleton 3</option>
+              <option>Pasukan Inti</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
             <label class="text-xs font-bold text-slate-600">Tinggi Badan (cm)</label>
             <input type="number" id="editCTinggi" required class="w-full border rounded-xl p-2.5 text-sm mt-1">
           </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600">Nomor WhatsApp</label>
+            <input type="text" id="editCWa" required class="w-full border rounded-xl p-2.5 text-sm mt-1">
+          </div>
         </div>
         <div>
-          <label class="text-xs font-bold text-slate-600">Nomor WhatsApp</label>
-          <input type="text" id="editCWa" required class="w-full border rounded-xl p-2.5 text-sm mt-1">
-        </div>
-        <div>
-          <label class="text-xs font-bold text-slate-600">Riwayat Kesehatan</label>
+          <label class="text-xs font-bold text-slate-600">Catatan Kesehatan</label>
           <input type="text" id="editCPenyakit" class="w-full border rounded-xl p-2.5 text-sm mt-1">
         </div>
         <button type="submit" class="w-full py-3 rounded-xl bg-[#0F294A] text-white font-bold text-sm hover:bg-blue-900">
@@ -160,7 +172,7 @@
   </div>
 
   <!-- ====================================================================== -->
-  <!-- VIEW 1: HALAMAN PUBLIK (PROFIL & INFORMASI RESMI ORGANISASI)           -->
+  <!-- VIEW 1: HALAMAN PUBLIK                                                 -->
   <!-- ====================================================================== -->
   <main id="viewPublic">
     <!-- 1. HERO SECTION -->
@@ -175,18 +187,18 @@
             Disiplin dalam Langkah, <span class="text-[#DC2626]">Tegak dalam Kehormatan.</span>
           </h1>
           <p class="text-slate-600 text-base md:text-lg mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-            Organisasi ekstrakurikuler resmi pengibar bendera, tata upacara sekolah, dan pembinaan karakter kepemimpinan siswa-siswi SMK Negeri Manonjaya.
+            Sistem informasi resmi, jadwal petugas tata upacara, serta pusat manajemen database Calon Paskibra (CAPAS) SMK Negeri Manonjaya.
           </p>
           <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-3.5 mb-10">
-            <a href="#galeri" class="w-full sm:w-auto justify-center px-7 py-3.5 rounded-xl bg-[#0F294A] text-white font-bold shadow-lg shadow-blue-900/20 hover:bg-blue-900 hover:-translate-y-0.5 active:scale-95 transition-all flex items-center gap-2">
-              Lihat Dokumentasi Kegiatan ↓
+            <a href="#direktori-capas" class="w-full sm:w-auto justify-center px-7 py-3.5 rounded-xl bg-[#0F294A] text-white font-bold shadow-lg shadow-blue-900/20 hover:bg-blue-900 hover:-translate-y-0.5 active:scale-95 transition-all flex items-center gap-2">
+              Lihat Direktori Capas Aktif ↓
             </a>
             <a href="https://instagram.com/paskibra.skema" target="_blank" class="w-full sm:w-auto justify-center px-6 py-3.5 rounded-xl bg-white border-2 border-slate-200 text-[#0F294A] font-bold hover:border-[#0F294A] hover:-translate-y-0.5 active:scale-95 transition-all flex items-center gap-2">
               @paskibra.skema ↗
             </a>
           </div>
           <div class="grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 pt-6 border-t border-slate-200/80">
-            <div><span class="block text-2xl font-black text-[#0F294A]">TUB</span><span class="text-xs font-medium text-slate-500">Tata Upacara</span></div>
+            <div><span id="pubTotalCapas" class="block text-2xl font-black text-[#0F294A]">0</span><span class="text-xs font-medium text-slate-500">Capas Terdata</span></div>
             <div><span class="block text-2xl font-black text-[#DC2626]">2x</span><span class="text-xs font-medium text-slate-500">Latihan / Minggu</span></div>
             <div><span class="block text-2xl font-black text-[#0F294A]">KORSA</span><span class="text-xs font-medium text-slate-500">Solidaritas Tim</span></div>
           </div>
@@ -210,40 +222,56 @@
       </div>
     </section>
 
-    <!-- 2. PAPAN PENGUMUMAN -->
-    <section id="infoContainer" class="py-8 px-4 max-w-6xl mx-auto reveal">
-      <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#0F294A] rounded-2xl p-5 shadow-sm">
-        <div class="flex items-center gap-2 mb-1">
-          <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase bg-red-100 text-[#DC2626]">Info & Jadwal</span>
-          <span class="text-xs font-semibold text-slate-400">Rutin Mingguan</span>
+    <!-- 2. PAPAN PENGUMUMAN & JADWAL PETUGAS UPACARA -->
+    <section id="petugas-upacara" class="py-10 px-4 max-w-6xl mx-auto reveal">
+      <div class="grid lg:grid-cols-12 gap-6">
+        <!-- Kolom Kiri: Pengumuman -->
+        <div class="lg:col-span-7">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#DC2626] mb-3">Pengumuman & Agenda Latihan</h3>
+          <div id="infoContainer">
+            <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#0F294A] rounded-2xl p-5 shadow-sm">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase bg-red-100 text-[#DC2626]">Info & Jadwal</span>
+                <span class="text-xs font-semibold text-slate-400">Rutin Mingguan</span>
+              </div>
+              <h3 class="font-bold text-lg text-[#0F294A]">Jadwal Latihan Rutin BRIPASMA</h3>
+              <p class="text-sm text-slate-600 mt-1">Latihan rutin dilaksanakan setiap hari Rabu dan Sabtu pukul 15.00 WIB di Lapangan Utama SMKN Manonjaya.</p>
+            </div>
+          </div>
         </div>
-        <h3 class="font-bold text-lg text-[#0F294A]">Jadwal Latihan Rutin BRIPASMA</h3>
-        <p class="text-sm text-slate-600 mt-1">Latihan rutin dilaksanakan setiap hari Rabu dan Sabtu pukul 15.00 WIB di Lapangan Utama SMKN Manonjaya.</p>
+
+        <!-- Kolom Kanan: Petugas Upacara Senin -->
+        <div class="lg:col-span-5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#0F294A] mb-3">Petugas Tata Upacara Senin</h3>
+          <div class="bg-[#0F294A] text-white rounded-2xl p-6 shadow-md border-b-4 border-b-[#DC2626]">
+            <div class="flex justify-between items-center border-b border-blue-800 pb-3 mb-4">
+              <span class="text-xs font-bold text-red-400 uppercase">Formasi Pasukan</span>
+              <span id="dispUpacaraTgl" class="text-xs font-semibold text-blue-200">Upacara Rutin Senin</span>
+            </div>
+            <div class="space-y-2.5 text-sm">
+              <div class="flex justify-between"><span class="text-blue-200">Komandan Pasukan:</span><b id="dispUpDanton">-</b></div>
+              <div class="flex justify-between"><span class="text-blue-200">Pengibar 1 (Tengah):</span><b id="dispUpP1">-</b></div>
+              <div class="flex justify-between"><span class="text-blue-200">Pengibar 2 (Kanan):</span><b id="dispUpP2">-</b></div>
+              <div class="flex justify-between"><span class="text-blue-200">Pengibar 3 (Kiri):</span><b id="dispUpP3">-</b></div>
+              <div class="flex justify-between"><span class="text-blue-200">Pembawa Baki:</span><b id="dispUpBaki">-</b></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 3. TENTANG BRIPASMA -->
-    <section id="tentang" class="py-14 px-4 max-w-6xl mx-auto reveal">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-xs font-bold uppercase tracking-wider text-[#DC2626]">Fokus Pembinaan</span>
-        <h2 class="text-3xl font-extrabold text-[#0F294A] mt-1">Pilar Utama BRIPASMA</h2>
-      </div>
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="p-7 rounded-2xl border border-slate-200 bg-white border-t-4 border-t-[#0F294A] shadow-sm hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300">
-          <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#0F294A] font-black flex items-center justify-center mb-4">01</div>
-          <h3 class="font-bold text-lg text-[#0F294A] mb-2">Tata Upacara Bendera</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">Bertugas sebagai pasukan pengibar bendera pada upacara rutin hari Senin maupun peringatan Hari Besar Nasional di SMKN Manonjaya.</p>
+    <!-- 3. DIREKTORI PUBLIK CAPAS AKTIF -->
+    <section id="direktori-capas" class="py-14 px-4 bg-slate-50 border-y border-slate-200 reveal">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-wrap justify-between items-end mb-6 gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#DC2626]">Database Angkatan</span>
+            <h2 class="text-3xl font-extrabold text-[#0F294A] mt-1">Direktori Capas BRIPASMA</h2>
+            <p class="text-xs text-slate-500 mt-1">Daftar Calon Paskibra aktif berdasarkan pembagian pleton dan kelas.</p>
+          </div>
+          <input type="text" id="pubSearchCapas" oninput="renderPublicCapas()" placeholder="🔍 Cari nama atau pleton..." class="border border-slate-300 bg-white rounded-xl px-4 py-2.5 text-xs w-full sm:w-64 shadow-sm">
         </div>
-        <div class="p-7 rounded-2xl border border-slate-200 bg-white border-t-4 border-t-[#DC2626] shadow-sm hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300">
-          <div class="w-10 h-10 rounded-xl bg-red-50 text-[#DC2626] font-black flex items-center justify-center mb-4">02</div>
-          <h3 class="font-bold text-lg text-[#0F294A] mb-2">Latihan Fisik & Disiplin</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">Pembinaan ketahanan fisik, kekompakan langkah baris-berbaris, serta kedisiplinan waktu yang terarah dan terukur.</p>
-        </div>
-        <div class="p-7 rounded-2xl border border-slate-200 bg-white border-t-4 border-t-[#0F294A] shadow-sm hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300">
-          <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#0F294A] font-black flex items-center justify-center mb-4">03</div>
-          <h3 class="font-bold text-lg text-[#0F294A] mb-2">Kepemimpinan & Jiwa Korsa</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">Membentuk karakter tegas, bertanggung jawab, dan solidaritas tinggi antar angkatan BRIPASMA.</p>
-        </div>
+        <div id="pubCapasGrid" class="grid sm:grid-cols-2 md:grid-cols-4 gap-4"></div>
       </div>
     </section>
 
@@ -306,16 +334,16 @@
     <section id="faq" class="py-16 px-4 max-w-3xl mx-auto reveal">
       <div class="text-center mb-8">
         <span class="text-xs font-bold uppercase tracking-wider text-[#DC2626]">Informasi Organisasi</span>
-        <h2 class="text-2xl md:text-3xl font-extrabold text-[#0F294A] mt-1">Pertanyaan yang Sering Diajukan</h2>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-[#0F294A] mt-1">Ketentuan & Jadwal Pembinaan</h2>
       </div>
       <div class="space-y-3">
         <details class="group bg-white border border-slate-200 rounded-2xl p-5 shadow-sm open:border-[#0F294A] transition-all">
           <summary class="font-bold text-[#0F294A] cursor-pointer list-none flex justify-between items-center">
-            Bagaimana alur pendataan anggota baru BRIPASMA?
+            Bagaimana sistem pendataan & absensi Capas BRIPASMA?
             <span class="w-7 h-7 rounded-lg bg-slate-100 text-[#DC2626] font-black flex items-center justify-center group-open:rotate-45 transition-transform">+</span>
           </summary>
           <p class="text-sm text-slate-600 mt-3 pt-3 border-t border-slate-100 leading-relaxed">
-            Pendataan Calon Paskibra (CAPAS) dilakukan secara langsung saat pertemuan perdana di sekolah dan diinputkan ke dalam sistem database internal oleh Sekretaris & Divisi PSDM.
+            Setiap Capas memiliki Nomor Induk Capas (NIC), penempatan pleton, serta catatan kehadiran yang dicatat langsung per nama pada setiap sesi latihan oleh Sekretaris dan Divisi PSDM.
           </p>
         </details>
         <details class="group bg-white border border-slate-200 rounded-2xl p-5 shadow-sm open:border-[#0F294A] transition-all">
@@ -348,7 +376,7 @@
   </a>
 
   <!-- ====================================================================== -->
-  <!-- VIEW 2: PORTAL PENGURUS (SISTEM MANAJEMEN DATA CAPAS & ORGANISASI)     -->
+  <!-- VIEW 2: PORTAL PENGURUS (SISTEM MANAJEMEN CAPAS & ORGANISASI)          -->
   <!-- ====================================================================== -->
   <div id="viewPortal" class="hidden max-w-6xl mx-auto px-4 py-8">
     <!-- Header & Statistik Utama -->
@@ -365,12 +393,12 @@
       </div>
       <div class="grid sm:grid-cols-4 gap-4">
         <div class="bg-white/10 backdrop-blur rounded-2xl p-4">
-          <span class="text-xs text-blue-200 font-semibold">Total Data Capas</span>
+          <span class="text-xs text-blue-200 font-semibold">Total Capas Terdata</span>
           <p id="statCapas" class="text-2xl font-black mt-1">0</p>
         </div>
         <div class="bg-white/10 backdrop-blur rounded-2xl p-4">
-          <span class="text-xs text-blue-200 font-semibold">Diterima Anggota</span>
-          <p id="statDiterima" class="text-2xl font-black mt-1 text-sky-300">0</p>
+          <span class="text-xs text-blue-200 font-semibold">Capas Aktif</span>
+          <p id="statAktif" class="text-2xl font-black mt-1 text-sky-300">0</p>
         </div>
         <div class="bg-white/10 backdrop-blur rounded-2xl p-4">
           <span class="text-xs text-blue-200 font-semibold">Saldo Kas BRIPASMA</span>
@@ -395,58 +423,67 @@
       </div>
     </div>
 
-    <!-- Menu Navigasi Tab -->
-    <div class="flex gap-2 border-b border-slate-200 mb-6 overflow-x-auto text-sm font-bold no-print">
-      <button onclick="switchTab('capas')" class="tab-btn px-4 py-3 border-b-2 border-[#DC2626] text-[#0F294A] whitespace-nowrap" data-tab="capas">Kelola Data Capas</button>
-      <button onclick="switchTab('surat')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="surat">Buat Surat Resmi</button>
-      <button onclick="switchTab('arsip')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="arsip">Arsip Sekretaris</button>
-      <button onclick="switchTab('kas')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="kas">Rekap Kas Bendahara</button>
-      <button onclick="switchTab('absensi')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="absensi">Absensi Latihan</button>
-      <button onclick="switchTab('galeri')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="galeri">Upload Galeri IG</button>
-      <button onclick="switchTab('pengurus')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="pengurus">Identitas Pengurus & WA</button>
-      <button onclick="switchTab('info')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="info">Pengumuman</button>
+    <!-- Menu Navigasi Tab (SUDAH DIPERBAIKI AGAR PINDAH MULUS) -->
+    <div id="portalTabsBar" class="flex gap-2 border-b border-slate-200 mb-6 overflow-x-auto text-sm font-bold no-print">
+      <button type="button" onclick="switchTab('capas')" class="tab-btn px-4 py-3 border-b-2 border-[#DC2626] text-[#0F294A] whitespace-nowrap transition-colors" data-tab="capas">Kelola Data Capas</button>
+      <button type="button" onclick="switchTab('absensi')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap transition-colors" data-tab="absensi">Absensi Per Capas</button>
+      <button type="button" onclick="switchTab('upacara')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap transition-colors" data-tab="upacara">Petugas Upacara</button>
+      <button type="button" onclick="switchTab('surat')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap transition-colors" data-tab="surat">Buat Surat Resmi</button>
+      <button type="button" onclick="switchTab('arsip')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap transition-colors" data-tab="arsip">Arsip Sekretaris</button>
+      <button type="button" onclick="switchTab('kas')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap transition-colors" data-tab="kas">Rekap Kas Bendahara</button>
+      <button type="button" onclick="switchTab('galeri')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap transition-colors" data-tab="galeri">Galeri IG</button>
+      <button type="button" onclick="switchTab('pengurus')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap transition-colors" data-tab="pengurus">Pengurus & WA</button>
+      <button type="button" onclick="switchTab('info')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap transition-colors" data-tab="info">Pengumuman</button>
     </div>
 
-    <!-- ==================== TAB 1: KELOLA DATA CAPAS (INPUT + SEARCH + CRUD) ==================== -->
+    <!-- ==================== TAB 1: KELOLA DATA CAPAS (TANPA STATUS SELEKSI) ==================== -->
     <div id="tab-capas" class="tab-content space-y-6">
-      <!-- Form Input Data Capas Baru oleh Pengurus -->
       <form id="formInputCapas" onsubmit="submitCapasAdmin(event)" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-sm font-extrabold text-[#0F294A]">+ Input Data Capas / Anggota Baru</h3>
-          <span class="text-[11px] font-semibold text-slate-400">Nomor registrasi dibuat otomatis</span>
+          <h3 class="text-sm font-extrabold text-[#0F294A]">+ Tambah Data Capas Baru</h3>
+          <span class="text-[11px] font-semibold text-slate-400">Nomor Induk Capas (NIC) dibuat otomatis</span>
         </div>
         <div class="grid sm:grid-cols-2 md:grid-cols-6 gap-3">
-          <input type="text" id="inNama" required placeholder="Nama Lengkap" class="md:col-span-2 border rounded-xl p-2.5 text-sm">
+          <input type="text" id="inNama" required placeholder="Nama Lengkap Capas" class="md:col-span-2 border rounded-xl p-2.5 text-sm">
           <select id="inKelas" class="border rounded-xl p-2.5 text-sm font-semibold">
-            <option>X TKJ 1</option><option>X TKJ 2</option>
-            <option>X TKJ 3</option><option>X TKJ 4</option>
-            <option>X RPL ACP</option><option>X RPL REGULER</option>
-            <option>X MP 1</option><option>X MP 2</option>
-            <option>X MP 3</option><option>X TKR 1</option>
-            <option>X TKR 2</option><option>X TKR 3</option>
-            <option>X TSM 1</option><option>X TSM 2</option>
-            <option>X TSM 3</option>
+            <option>X TJKT 1</option><option>X TJKT 2</option>
+            <option>X PPLG 1</option><option>X PPLG 2</option>
+            <option>X TO 1</option><option>X TO 2</option>
+            <option>X AKL 1</option><option>X MPLB 1</option>
+          </select>
+          <select id="inPleton" class="border rounded-xl p-2.5 text-sm font-bold text-[#0F294A]">
+            <option>Pleton 1</option>
+            <option>Pleton 2</option>
+            <option>Pleton 3</option>
+            <option>Pasukan Inti</option>
           </select>
           <input type="number" id="inTinggi" required placeholder="Tinggi (cm)" class="border rounded-xl p-2.5 text-sm">
           <input type="tel" id="inWa" required placeholder="No. WA (08...)" class="border rounded-xl p-2.5 text-sm">
-          <input type="text" id="inPenyakit" placeholder="Kesehatan (Sehat/Asma)" class="border rounded-xl p-2.5 text-sm">
         </div>
-        <div class="mt-3 flex justify-end">
+        <div class="grid sm:grid-cols-4 gap-3 mt-3">
+          <input type="text" id="inPenyakit" placeholder="Catatan Kesehatan (Contoh: Sehat / Maag)" class="sm:col-span-3 border rounded-xl p-2.5 text-sm">
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#0F294A] text-white font-bold text-xs hover:bg-blue-900 active:scale-95 transition">
-            + Simpan Data Capas
+            + Simpan Capas
           </button>
         </div>
       </form>
 
-      <!-- Tabel Database Capas + Search Bar + Filter -->
       <div class="bg-white border border-slate-200 rounded-2xl p-6 overflow-x-auto shadow-sm">
         <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
           <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[260px]">
-            <input type="text" id="searchCapas" oninput="renderCapasTable()" placeholder="🔍 Cari nama, no. reg, atau kelas..." class="border border-slate-300 rounded-xl px-3.5 py-2 text-xs w-full sm:w-64">
+            <input type="text" id="searchCapas" oninput="renderCapasTable()" placeholder="🔍 Cari nama, NIC, atau kelas..." class="border border-slate-300 rounded-xl px-3.5 py-2 text-xs w-full sm:w-56">
+            <select id="filterPletonCapas" onchange="renderCapasTable()" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-[#0F294A]">
+              <option value="ALL">Semua Pleton</option>
+              <option value="Pleton 1">Pleton 1</option>
+              <option value="Pleton 2">Pleton 2</option>
+              <option value="Pleton 3">Pleton 3</option>
+              <option value="Pasukan Inti">Pasukan Inti</option>
+            </select>
             <select id="filterStatusCapas" onchange="renderCapasTable()" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-[#0F294A]">
               <option value="ALL">Semua Status</option>
-              <option value="Menunggu Seleksi">Menunggu Seleksi</option>
-              <option value="Diterima Anggota">Diterima Anggota</option>
+              <option value="Capas Aktif">Capas Aktif</option>
+              <option value="Capas Izin / Cuti">Capas Izin / Cuti</option>
+              <option value="Anggota Tetap">Anggota Tetap</option>
             </select>
           </div>
           <button onclick="exportCapasCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 active:scale-95 transition">
@@ -457,11 +494,12 @@
         <table class="w-full text-left text-sm">
           <thead class="bg-slate-50 border-b">
             <tr>
-              <th class="p-3">No. Reg</th>
+              <th class="p-3">NIC</th>
               <th class="p-3">Nama & Kelas</th>
+              <th class="p-3">Pleton</th>
               <th class="p-3">Tinggi & Kesehatan</th>
-              <th class="p-3">WhatsApp</th>
-              <th class="p-3">Status</th>
+              <th class="p-3">Kehadiran</th>
+              <th class="p-3">Status Keaktifan</th>
               <th class="p-3 text-right">Aksi</th>
             </tr>
           </thead>
@@ -470,7 +508,70 @@
       </div>
     </div>
 
-    <!-- ==================== TAB 2: GENERATOR SURAT RESMI ==================== -->
+    <!-- ==================== TAB 2: ABSENSI PER NAMA CAPAS ==================== -->
+    <div id="tab-absensi" class="tab-content hidden space-y-6">
+      <form id="formAbsen" onsubmit="submitAbsenPerCapas(event)" class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
+          <div>
+            <h3 class="text-base font-extrabold text-[#0F294A]">Lembar Presensi Latihan Capas</h3>
+            <p class="text-xs text-slate-500">Tandai kehadiran masing-masing Capas; poin keaktifan otomatis diperbarui.</p>
+          </div>
+          <div class="flex gap-2">
+            <input type="date" id="abTgl" required class="border rounded-xl p-2 text-xs font-bold">
+            <input type="text" id="abMateri" required placeholder="Materi Latihan (Contoh: PBB Dasar)" class="border rounded-xl p-2 text-xs w-52">
+          </div>
+        </div>
+
+        <div id="checklistCapasAbsen" class="grid sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-80 overflow-y-auto p-1"></div>
+
+        <div class="flex justify-end pt-2">
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#0F294A] text-white font-bold text-xs hover:bg-blue-900 active:scale-95 transition">
+            Simpan Presensi Latihan
+          </button>
+        </div>
+      </form>
+
+      <div class="space-y-3" id="listAbsensi"></div>
+    </div>
+
+    <!-- ==================== TAB 3: ATUR PETUGAS UPACARA SENIN ==================== -->
+    <div id="tab-upacara" class="tab-content hidden bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+      <h2 class="text-lg font-extrabold text-[#0F294A] mb-1">Jadwal Petugas Tata Upacara Senin</h2>
+      <p class="text-xs text-slate-500 mb-5">Nama yang disimpan di sini akan langsung tampil di kotak Petugas Upacara halaman depan.</p>
+      <form id="formUpacara" onsubmit="submitUpacara(event)" class="space-y-4 max-w-2xl">
+        <div>
+          <label class="text-xs font-bold text-slate-600">Hari / Tanggal Upacara</label>
+          <input type="text" id="uTgl" placeholder="Senin, 21 Desember 2026" class="w-full border rounded-xl p-2.5 text-sm mt-1">
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-xs font-bold text-slate-600">Komandan Pasukan (Danton)</label>
+            <input type="text" id="uDanton" placeholder="Nama Danton" class="w-full border rounded-xl p-2.5 text-sm mt-1">
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600">Pembawa Baki</label>
+            <input type="text" id="uBaki" placeholder="Nama Pembawa Baki" class="w-full border rounded-xl p-2.5 text-sm mt-1">
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600">Pengibar 1 (Tengah / Pembentang)</label>
+            <input type="text" id="uP1" placeholder="Nama Pengibar 1" class="w-full border rounded-xl p-2.5 text-sm mt-1">
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600">Pengibar 2 (Kanan / Pengerek)</label>
+            <input type="text" id="uP2" placeholder="Nama Pengibar 2" class="w-full border rounded-xl p-2.5 text-sm mt-1">
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600">Pengibar 3 (Kiri)</label>
+            <input type="text" id="uP3" placeholder="Nama Pengibar 3" class="w-full border rounded-xl p-2.5 text-sm mt-1">
+          </div>
+        </div>
+        <button type="submit" class="px-6 py-3 rounded-xl bg-[#0F294A] text-white font-bold text-sm hover:bg-blue-900">
+          Tayangkan Jadwal Petugas Upacara
+        </button>
+      </form>
+    </div>
+
+    <!-- ==================== TAB 4: GENERATOR SURAT RESMI ==================== -->
     <div id="tab-surat" class="tab-content hidden">
       <div class="grid lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3.5 no-print">
@@ -523,7 +624,7 @@
           <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
             <span class="text-[11px] font-bold uppercase text-[#0F294A] block">Detail Pelaksanaan Kegiatan</span>
             <input type="text" id="sHariTgl" oninput="updateSuratPreview()" placeholder="Hari / Tanggal Kegiatan" class="w-full border bg-white rounded-lg p-2 text-xs">
-            <input type="text" id="sWaktu" oninput="updateSuratPreview()" placeholder="Waktu (Contoh: 07.00 WIB s.d. Selesai)" class="w-full border bg-white rounded-lg p-2 text-xs">
+            <input type="text" id="sWaktu" oninput="updateSuratPreview()" placeholder="Waktu" class="w-full border bg-white rounded-lg p-2 text-xs">
             <input type="text" id="sTempat" oninput="updateSuratPreview()" placeholder="Tempat Kegiatan" class="w-full border bg-white rounded-lg p-2 text-xs">
           </div>
 
@@ -611,7 +712,7 @@
       </div>
     </div>
 
-    <!-- ==================== TAB 3: ARSIP SEKRETARIS (DENGAN HAPUS) ==================== -->
+    <!-- ==================== TAB 5: ARSIP SEKRETARIS ==================== -->
     <div id="tab-arsip" class="tab-content hidden space-y-6">
       <form id="formArsip" onsubmit="submitArsip(event)" class="bg-white border rounded-2xl p-5 grid md:grid-cols-5 gap-3 shadow-sm">
         <input type="text" id="aNo" required placeholder="No. Surat (001/BRIPASMA)" class="border rounded-xl p-2 text-xs">
@@ -628,7 +729,7 @@
       </div>
     </div>
 
-    <!-- ==================== TAB 4: REKAP KAS BENDAHARA (SEARCH + HAPUS) ==================== -->
+    <!-- ==================== TAB 6: REKAP KAS BENDAHARA ==================== -->
     <div id="tab-kas" class="tab-content hidden space-y-6">
       <div class="flex flex-wrap justify-between items-center gap-3">
         <input type="text" id="searchKas" oninput="renderKasTable()" placeholder="🔍 Cari keterangan transaksi kas..." class="border border-slate-300 rounded-xl px-3.5 py-2 text-xs w-full sm:w-64">
@@ -653,19 +754,7 @@
       </div>
     </div>
 
-    <!-- ==================== TAB 5: ABSENSI LATIHAN (DENGAN HAPUS) ==================== -->
-    <div id="tab-absensi" class="tab-content hidden space-y-6">
-      <form id="formAbsen" onsubmit="submitAbsen(event)" class="bg-white border rounded-2xl p-5 grid md:grid-cols-5 gap-3 shadow-sm">
-        <input type="date" id="abTgl" required class="border rounded-xl p-2 text-sm">
-        <input type="text" id="abMateri" required placeholder="Materi Latihan" class="border rounded-xl p-2 text-sm">
-        <input type="number" id="abHadir" required placeholder="Jml Hadir" class="border rounded-xl p-2 text-sm">
-        <input type="number" id="abAlfa" required placeholder="Izin / Alfa" class="border rounded-xl p-2 text-sm">
-        <button type="submit" class="rounded-xl bg-[#0F294A] text-white font-bold text-sm py-2.5">Simpan Absen</button>
-      </form>
-      <div id="listAbsensi" class="space-y-3"></div>
-    </div>
-
-    <!-- ==================== TAB 6: GALERI IG ==================== -->
+    <!-- ==================== TAB 7: GALERI IG ==================== -->
     <div id="tab-galeri" class="tab-content hidden space-y-6">
       <form id="formGaleri" onsubmit="submitGaleri(event)" class="bg-white border rounded-2xl p-5 grid md:grid-cols-4 gap-3 shadow-sm">
         <input type="file" id="gFile" accept="image/*" required class="border rounded-xl p-1.5 text-xs">
@@ -676,7 +765,7 @@
       <div id="adminGaleriList" class="grid sm:grid-cols-3 gap-4"></div>
     </div>
 
-    <!-- ==================== TAB 7: IDENTITAS PENGURUS & WA ==================== -->
+    <!-- ==================== TAB 8: IDENTITAS PENGURUS & WA ==================== -->
     <div id="tab-pengurus" class="tab-content hidden bg-white border rounded-2xl p-6 shadow-sm">
       <h2 class="text-lg font-bold text-[#0F294A] mb-1">Identitas Pengurus Inti & Nomor WA Panitia</h2>
       <p class="text-xs text-slate-500 mb-5">Data ini akan tampil otomatis di Struktur Organisasi halaman depan, tombol WhatsApp, dan tanda tangan Generator Surat Resmi.</p>
@@ -731,7 +820,7 @@
       </form>
     </div>
 
-    <!-- ==================== TAB 8: PENGUMUMAN (DENGAN HAPUS) ==================== -->
+    <!-- ==================== TAB 9: PENGUMUMAN ==================== -->
     <div id="tab-info" class="tab-content hidden space-y-6">
       <form id="formInfo" onsubmit="submitInfo(event)" class="bg-white border rounded-2xl p-5 space-y-3 shadow-sm">
         <input type="text" id="iJudul" required placeholder="Judul Pengumuman" class="w-full border rounded-xl p-3 text-sm">
@@ -743,17 +832,18 @@
   </div>
 
   <!-- BOTTOM NAV KHUSUS HP -->
-  <div id="mobileNav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 px-2 py-1.5 grid grid-cols-4 text-center text-[10px] font-bold no-print">
-    <a href="#tentang" class="nav-link py-1.5 rounded-xl text-slate-600"><span class="block text-sm">🛡️</span>Tentang</a>
-    <a href="#struktur" class="nav-link py-1.5 rounded-xl text-slate-600"><span class="block text-sm">👥</span>Struktur</a>
-    <a href="#galeri" class="nav-link py-1.5 rounded-xl text-slate-600"><span class="block text-sm">📸</span>Galeri</a>
-    <a href="#faq" class="nav-link py-1.5 rounded-xl text-slate-600"><span class="block text-sm">❓</span>Info</a>
+  <div id="mobileNav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 px-2 py-1.5 grid grid-cols-5 text-center text-[10px] font-bold no-print">
+    <a href="#petugas-upacara" onclick="navToSection(event, 'petugas-upacara')" class="nav-link py-1.5 rounded-xl text-slate-600"><span class="block text-sm">🚩</span>Upacara</a>
+    <a href="#direktori-capas" onclick="navToSection(event, 'direktori-capas')" class="nav-link py-1.5 rounded-xl text-slate-600"><span class="block text-sm">📋</span>Capas</a>
+    <a href="#struktur" onclick="navToSection(event, 'struktur')" class="nav-link py-1.5 rounded-xl text-slate-600"><span class="block text-sm">👥</span>Struktur</a>
+    <a href="#galeri" onclick="navToSection(event, 'galeri')" class="nav-link py-1.5 rounded-xl text-slate-600"><span class="block text-sm">📸</span>Galeri</a>
+    <a href="#faq" onclick="navToSection(event, 'faq')" class="nav-link py-1.5 rounded-xl text-slate-600"><span class="block text-sm">❓</span>Info</a>
   </div>
 
   <!-- ==================== FIREBASE & INTERACTION SCRIPT ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getFirestore, collection, addDoc, updateDoc, deleteDoc, setDoc, doc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, updateDoc, deleteDoc, setDoc, doc, onSnapshot, query, orderBy, increment } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDSts9UAfyVBiET_hqCkps2KdC9IpOzOsk",
@@ -787,6 +877,58 @@
       document.body.classList.remove('print-surat');
       document.body.classList.add(mode);
       window.print();
+    };
+
+    // Navigasi Navbar yang Langsung Pindah & Otomatis Tutup Portal Jika Sedang Terbuka
+    window.navToSection = (e, targetId) => {
+      e.preventDefault();
+      switchView('public');
+      if (targetId === 'top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const el = document.getElementById(targetId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+
+    window.switchView = (v) => {
+      const isPublic = (v === 'public');
+      document.getElementById('viewPublic').classList.toggle('hidden', !isPublic);
+      document.getElementById('viewPortal').classList.toggle('hidden', isPublic);
+      
+      const pubMenu = document.getElementById('publicMenu');
+      if (isPublic) {
+        pubMenu.classList.remove('hidden');
+        pubMenu.classList.add('md:flex');
+      } else {
+        pubMenu.classList.add('hidden');
+        pubMenu.classList.remove('md:flex');
+      }
+      document.getElementById('mobileNav').classList.toggle('hidden', !isPublic);
+
+      const btn = document.getElementById('toggleViewBtn');
+      if (btn) {
+        btn.textContent = isPublic ? 'Dashboard' : 'Halaman Depan';
+        btn.setAttribute('onclick', `switchView('${isPublic ? 'portal' : 'public'}')`);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // Perbaikan Fungsi Switch Tab agar Langsung Pindah & Bersih
+    window.switchTab = (t) => {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      const targetTab = document.getElementById('tab-' + t);
+      if (targetTab) targetTab.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = (btn.dataset.tab === t);
+        btn.classList.remove('border-[#DC2626]', 'text-[#0F294A]', 'border-transparent', 'text-slate-500');
+        if (isActive) {
+          btn.classList.add('border-[#DC2626]', 'text-[#0F294A]');
+        } else {
+          btn.classList.add('border-transparent', 'text-slate-500');
+        }
+      });
     };
 
     // Template Surat Otomatis
@@ -889,38 +1031,18 @@
         const canSek = (role === 'SEKRETARIS' || role === 'KOORDINATOR');
         document.getElementById('formInputCapas').style.display = canSek ? 'block' : 'none';
         document.getElementById('formKas').style.display = canKas ? 'grid' : 'none';
-        document.getElementById('formAbsen').style.display = canSek ? 'grid' : 'none';
+        document.getElementById('formAbsen').style.display = canSek ? 'block' : 'none';
+        document.getElementById('formUpacara').style.display = canSek ? 'block' : 'none';
         document.getElementById('formGaleri').style.display = canSek ? 'grid' : 'none';
         document.getElementById('formArsip').style.display = canSek ? 'grid' : 'none';
         document.getElementById('formPengurus').style.display = canSek ? 'block' : 'none';
         document.getElementById('formInfo').style.display = canSek ? 'block' : 'none';
         switchView('portal');
-        if (role === 'BENDAHARA') switchTab('kas');
+        switchTab(role === 'BENDAHARA' ? 'kas' : 'capas');
         showToast('Berhasil masuk sebagai ' + role);
       } else {
         alert('PIN Salah!');
       }
-    };
-
-    window.switchView = (v) => {
-      document.getElementById('viewPublic').classList.toggle('hidden', v !== 'public');
-      document.getElementById('viewPortal').classList.toggle('hidden', v !== 'portal');
-      document.getElementById('publicMenu').classList.toggle('hidden', v !== 'public');
-      document.getElementById('mobileNav').classList.toggle('hidden', v !== 'public');
-      const btn = document.getElementById('toggleViewBtn');
-      if (btn) {
-        btn.textContent = v === 'public' ? 'Dashboard' : 'Halaman Depan';
-        btn.setAttribute('onclick', `switchView('${v === 'public' ? 'portal' : 'public'}')`);
-      }
-    };
-
-    window.switchTab = (t) => {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-      document.getElementById('tab-' + t).classList.remove('hidden');
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.toggle('border-[#DC2626]', btn.dataset.tab === t);
-        btn.classList.toggle('text-[#0F294A]', btn.dataset.tab === t);
-      });
     };
 
     function downloadCSV(filename, rows) {
@@ -934,8 +1056,8 @@
     }
 
     window.exportCapasCSV = () => {
-      const rows = [["No Registrasi", "Nama Lengkap", "Kelas", "Tinggi (cm)", "WhatsApp", "Riwayat Kesehatan", "Status"]];
-      cachedCapas.forEach(c => rows.push([c.noReg, c.nama, c.kelas, c.tinggi, c.wa, c.penyakit, c.status]));
+      const rows = [["NIC", "Nama Lengkap", "Kelas", "Pleton", "Tinggi (cm)", "WhatsApp", "Kesehatan", "Total Hadir", "Status"]];
+      cachedCapas.forEach(c => rows.push([c.noReg, c.nama, c.kelas, c.pleton || 'Pleton 1', c.tinggi, c.wa, c.penyakit, c.hadirCount || 0, c.status]));
       downloadCSV("Data_Capas_BRIPASMA.csv", rows);
     };
 
@@ -964,23 +1086,25 @@
       });
     }
 
-    // CRUD CAPAS OLEH PENGURUS
+    // CRUD CAPAS MURNI (TANPA STATUS SELEKSI)
     window.submitCapasAdmin = async (e) => {
       e.preventDefault();
       if (currentRole !== 'SEKRETARIS' && currentRole !== 'KOORDINATOR') return alert('Khusus Sekretaris / Koordinator!');
-      const noReg = 'REG-' + Math.floor(100 + Math.random() * 900);
+      const noReg = 'NIC-' + Math.floor(100 + Math.random() * 900);
       await addDoc(collection(db, 'capas'), {
         noReg,
         nama: document.getElementById('inNama').value,
         kelas: document.getElementById('inKelas').value,
+        pleton: document.getElementById('inPleton').value,
         tinggi: document.getElementById('inTinggi').value,
         wa: document.getElementById('inWa').value,
-        penyakit: document.getElementById('inPenyakit').value || 'Sehat / Tidak Ada',
-        status: 'Menunggu Seleksi',
+        penyakit: document.getElementById('inPenyakit').value || 'Sehat',
+        hadirCount: 0,
+        status: 'Capas Aktif',
         createdAt: Date.now()
       });
       e.target.reset();
-      showToast('Data Capas baru ditambahkan (' + noReg + ')');
+      showToast('Data Capas ditambahkan (' + noReg + ')');
     };
 
     window.bukaEditCapas = (id) => {
@@ -990,6 +1114,7 @@
       document.getElementById('editCapasId').value = id;
       document.getElementById('editCNama').value = item.nama;
       document.getElementById('editCKelas').value = item.kelas;
+      document.getElementById('editCPleton').value = item.pleton || 'Pleton 1';
       document.getElementById('editCTinggi').value = item.tinggi;
       document.getElementById('editCWa').value = item.wa;
       document.getElementById('editCPenyakit').value = item.penyakit;
@@ -1002,12 +1127,13 @@
       await updateDoc(doc(db, 'capas', id), {
         nama: document.getElementById('editCNama').value,
         kelas: document.getElementById('editCKelas').value,
+        pleton: document.getElementById('editCPleton').value,
         tinggi: document.getElementById('editCTinggi').value,
         wa: document.getElementById('editCWa').value,
         penyakit: document.getElementById('editCPenyakit').value
       });
       document.getElementById('modalEditCapas').classList.add('hidden');
-      showToast('Biodata Capas diperbarui');
+      showToast('Data Capas diperbarui');
     };
 
     window.updateStatusCapas = async (id, val) => {
@@ -1027,23 +1153,27 @@
 
     window.renderCapasTable = () => {
       const q = (document.getElementById('searchCapas').value || '').toLowerCase();
+      const pl = document.getElementById('filterPletonCapas').value;
       const st = document.getElementById('filterStatusCapas').value;
       const filtered = cachedCapas.filter(c => {
         const matchText = c.nama.toLowerCase().includes(q) || c.kelas.toLowerCase().includes(q) || c.noReg.toLowerCase().includes(q);
+        const matchPl = pl === 'ALL' || (c.pleton || 'Pleton 1') === pl;
         const matchSt = st === 'ALL' || c.status === st;
-        return matchText && matchSt;
+        return matchText && matchPl && matchSt;
       });
 
       document.getElementById('tableCapas').innerHTML = filtered.length ? filtered.map(c => `
         <tr class="border-b hover:bg-slate-50/70">
           <td class="p-3 font-mono text-xs font-bold text-[#DC2626]">${c.noReg}</td>
-          <td class="p-3"><b>${c.nama}</b><br><span class="text-xs text-slate-500">${c.kelas}</span></td>
+          <td class="p-3"><b>${c.nama}</b><br><span class="text-xs text-slate-500">${c.kelas} • ${c.wa}</span></td>
+          <td class="p-3"><span class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#0F294A] text-xs font-bold">${c.pleton || 'Pleton 1'}</span></td>
           <td class="p-3">${c.tinggi} cm<br><span class="text-xs text-slate-400">${c.penyakit}</span></td>
-          <td class="p-3">${c.wa}</td>
+          <td class="p-3 font-bold text-emerald-700">${c.hadirCount || 0}x Hadir</td>
           <td class="p-3">
-            <select onchange="updateStatusCapas('${c.id}', this.value)" class="border rounded-lg p-1.5 text-xs font-bold ${c.status=='Diterima Anggota'?'bg-emerald-50 text-emerald-700 border-emerald-200':''}">
-              <option ${c.status=='Menunggu Seleksi'?'selected':''}>Menunggu Seleksi</option>
-              <option ${c.status=='Diterima Anggota'?'selected':''}>Diterima Anggota</option>
+            <select onchange="updateStatusCapas('${c.id}', this.value)" class="border rounded-lg p-1.5 text-xs font-bold ${c.status=='Capas Aktif'?'bg-emerald-50 text-emerald-700 border-emerald-200':''}">
+              <option ${c.status=='Capas Aktif'?'selected':''}>Capas Aktif</option>
+              <option ${c.status=='Capas Izin / Cuti'?'selected':''}>Capas Izin / Cuti</option>
+              <option ${c.status=='Anggota Tetap'?'selected':''}>Anggota Tetap</option>
             </select>
           </td>
           <td class="p-3 text-right space-x-1 whitespace-nowrap">
@@ -1051,7 +1181,86 @@
             <button onclick="hapusDoc('capas', '${c.id}', 'Capas')" class="px-2.5 py-1 rounded-lg bg-red-50 text-[#DC2626] text-xs font-bold hover:bg-red-100">Hapus</button>
           </td>
         </tr>
-      `).join('') : `<tr><td colspan="6" class="p-6 text-center text-xs text-slate-400">Tidak ada data Capas yang cocok.</td></tr>`;
+      `).join('') : `<tr><td colspan="7" class="p-6 text-center text-xs text-slate-400">Belum ada data Capas. Tambahkan lewat formulir di atas.</td></tr>`;
+    };
+
+    window.renderPublicCapas = () => {
+      const q = (document.getElementById('pubSearchCapas').value || '').toLowerCase();
+      const filtered = cachedCapas.filter(c => c.nama.toLowerCase().includes(q) || (c.pleton || '').toLowerCase().includes(q) || c.kelas.toLowerCase().includes(q));
+      document.getElementById('pubCapasGrid').innerHTML = filtered.length ? filtered.map(c => `
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm hover:border-[#0F294A] transition">
+          <div class="flex justify-between items-center mb-1.5">
+            <span class="text-[10px] font-mono font-bold text-[#DC2626]">${c.noReg}</span>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-[#0F294A]">${c.pleton || 'Pleton 1'}</span>
+          </div>
+          <h4 class="font-extrabold text-[#0F294A] text-sm line-clamp-1">${c.nama}</h4>
+          <p class="text-xs text-slate-500 mt-0.5">${c.kelas}</p>
+          <div class="mt-3 pt-2 border-t border-slate-100 flex justify-between items-center text-[11px]">
+            <span class="font-bold text-emerald-600">● ${c.status}</span>
+            <span class="text-slate-400">${c.hadirCount || 0}x Latihan</span>
+          </div>
+        </div>
+      `).join('') : `<p class="col-span-4 text-center text-xs text-slate-400 py-6">Data Capas belum tersedia atau tidak ditemukan.</p>`;
+    };
+
+    // Presensi Per Nama Capas
+    function renderChecklistAbsen() {
+      const box = document.getElementById('checklistCapasAbsen');
+      if (!cachedCapas.length) {
+        box.innerHTML = `<p class="col-span-3 text-xs text-slate-400">Tambahkan data Capas terlebih dahulu di tab Kelola Data Capas.</p>`;
+        return;
+      }
+      box.innerHTML = cachedCapas.map(c => `
+        <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 cursor-pointer hover:border-[#0F294A]">
+          <div class="overflow-hidden">
+            <p class="text-xs font-bold text-[#0F294A] truncate">${c.nama}</p>
+            <span class="text-[10px] text-slate-500">${c.kelas} • ${c.pleton || 'Pleton 1'}</span>
+          </div>
+          <select data-capas-id="${c.id}" class="absen-select border bg-white rounded-lg p-1 text-xs font-bold">
+            <option value="HADIR">Hadir</option>
+            <option value="IZIN">Izin</option>
+            <option value="ALFA">Alfa</option>
+          </select>
+        </label>
+      `).join('');
+    }
+
+    window.submitAbsenPerCapas = async (e) => {
+      e.preventDefault();
+      if (currentRole !== 'SEKRETARIS' && currentRole !== 'KOORDINATOR') return alert('Khusus Sekretaris / Koordinator!');
+      const selects = document.querySelectorAll('.absen-select');
+      let hadir = 0, alfa = 0;
+      for (const sel of selects) {
+        if (sel.value === 'HADIR') {
+          hadir++;
+          await updateDoc(doc(db, 'capas', sel.dataset.capasId), { hadirCount: increment(1) });
+        } else {
+          alfa++;
+        }
+      }
+      await addDoc(collection(db, 'absensi'), {
+        tgl: document.getElementById('abTgl').value,
+        materi: document.getElementById('abMateri').value,
+        hadir,
+        alfa,
+        createdAt: Date.now()
+      });
+      e.target.reset();
+      showToast('Presensi per Capas berhasil disimpan!');
+    };
+
+    window.submitUpacara = async (e) => {
+      e.preventDefault();
+      if (currentRole !== 'SEKRETARIS' && currentRole !== 'KOORDINATOR') return alert('Khusus Sekretaris / Koordinator!');
+      await setDoc(doc(db, 'pengaturan', 'upacara'), {
+        tgl: document.getElementById('uTgl').value || 'Upacara Rutin Senin',
+        danton: document.getElementById('uDanton').value || '-',
+        p1: document.getElementById('uP1').value || '-',
+        p2: document.getElementById('uP2').value || '-',
+        p3: document.getElementById('uP3').value || '-',
+        baki: document.getElementById('uBaki').value || '-'
+      });
+      showToast('Jadwal Petugas Upacara ditayangkan!');
     };
 
     window.renderKasTable = () => {
@@ -1080,19 +1289,6 @@
       });
       e.target.reset();
       showToast('Transaksi kas tercatat');
-    };
-
-    window.submitAbsen = async (e) => {
-      e.preventDefault();
-      await addDoc(collection(db, 'absensi'), {
-        tgl: document.getElementById('abTgl').value,
-        materi: document.getElementById('abMateri').value,
-        hadir: document.getElementById('abHadir').value,
-        alfa: document.getElementById('abAlfa').value,
-        createdAt: Date.now()
-      });
-      e.target.reset();
-      showToast('Absensi latihan tersimpan');
     };
 
     window.submitGaleri = async (e) => {
@@ -1153,9 +1349,8 @@
       showToast('Pengumuman diterbitkan!');
     };
 
-    // Update Grafik Chart.js
     function updateChartJurusan() {
-      const counts = { TKJ: 0, RPL: 0, MP: 0, TKR: 0, TSM: 0 };
+      const counts = { TJKT: 0, PPLG: 0, TO: 0, AKL: 0, MPLB: 0 };
       cachedCapas.forEach(c => {
         Object.keys(counts).forEach(jur => {
           if (c.kelas.toUpperCase().includes(jur)) counts[jur]++;
@@ -1196,6 +1391,25 @@
     }
 
     // Listeners Real-Time
+    onSnapshot(doc(db, 'pengaturan', 'upacara'), snap => {
+      if (snap.exists()) {
+        const u = snap.data();
+        document.getElementById('dispUpacaraTgl').textContent = u.tgl;
+        document.getElementById('dispUpDanton').textContent = u.danton;
+        document.getElementById('dispUpP1').textContent = u.p1;
+        document.getElementById('dispUpP2').textContent = u.p2;
+        document.getElementById('dispUpP3').textContent = u.p3;
+        document.getElementById('dispUpBaki').textContent = u.baki;
+
+        document.getElementById('uTgl').value = u.tgl;
+        document.getElementById('uDanton').value = u.danton;
+        document.getElementById('uP1').value = u.p1;
+        document.getElementById('uP2').value = u.p2;
+        document.getElementById('uP3').value = u.p3;
+        document.getElementById('uBaki').value = u.baki;
+      }
+    });
+
     onSnapshot(doc(db, 'pengaturan', 'struktur'), snap => {
       if (snap.exists()) {
         const s = snap.data();
@@ -1232,8 +1446,11 @@
     onSnapshot(query(collection(db, 'capas'), orderBy('createdAt', 'desc')), snap => {
       cachedCapas = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       document.getElementById('statCapas').textContent = snap.size + ' Siswa';
-      document.getElementById('statDiterima').textContent = cachedCapas.filter(c => c.status === 'Diterima Anggota').length + ' Anggota';
+      document.getElementById('pubTotalCapas').textContent = snap.size;
+      document.getElementById('statAktif').textContent = cachedCapas.filter(c => c.status === 'Capas Aktif').length + ' Aktif';
       renderCapasTable();
+      renderPublicCapas();
+      renderChecklistAbsen();
       updateChartJurusan();
     });
 
@@ -1313,7 +1530,7 @@
       navLinks.forEach(link => {
         link.classList.remove('bg-[#0F294A]', 'text-white', 'shadow-sm');
         if (current && link.getAttribute('href') === '#' + current) {
-          link.classList.remove('text-slate-600', 'bg-red-50', 'text-[#DC2626]');
+          link.classList.remove('text-slate-600');
           link.classList.add('bg-[#0F294A]', 'text-white', 'shadow-sm');
         }
       });
