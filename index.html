@@ -1155,7 +1155,7 @@
 
     // Update Grafik Chart.js
     function updateChartJurusan() {
-      const counts = { TJKT: 0, PPLG: 0, TO: 0, AKL: 0, MPLB: 0 };
+      const counts = { TKJ: 0, RPL: 0, MP: 0, TKR: 0, TSM: 0 };
       cachedCapas.forEach(c => {
         Object.keys(counts).forEach(jur => {
           if (c.kelas.toUpperCase().includes(jur)) counts[jur]++;
