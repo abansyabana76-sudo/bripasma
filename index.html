@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BRIPASMA — Brigade Paskibra SMKN Manonjaya (@paskibra.skema)</title>
-  <link rel="icon" type="image/jpeg" href="logo-bripasma.jpg?v=4">
+  <link rel="icon" type="image/jpeg" href="logo-bripasma.jpg?v=5">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -19,16 +20,12 @@
     .reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
     .reveal.active { opacity: 1; transform: translateY(0); }
 
-    /* Font khusus dokumen surat resmi */
     .font-surat, .font-surat * {
       font-family: 'Times New Roman', Times, serif !important;
     }
 
     @media print {
       body * { visibility: hidden; }
-      body.print-kartu #kartuPeserta, body.print-kartu #kartuPeserta * { visibility: visible; }
-      body.print-kartu #kartuPeserta { position: fixed; left: 0; top: 0; width: 100%; border: 2px solid #0F294A; }
-      
       body.print-surat #areaCetakSurat, body.print-surat #areaCetakSurat * { visibility: visible; }
       body.print-surat #areaCetakSurat {
         position: fixed;
@@ -46,8 +43,14 @@
 </head>
 <body class="bg-white text-slate-900 antialiased pb-20 md:pb-0 selection:bg-[#0F294A] selection:text-white">
 
+  <!-- TOAST NOTIFIKASI -->
+  <div id="toastBox" class="fixed top-20 right-4 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-[#0F294A] text-white text-xs font-bold shadow-2xl border border-blue-400/30 transition-all no-print">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastText">Perubahan berhasil disimpan</span>
+  </div>
+
   <!-- ==================== NAVBAR INTERAKTIF ==================== -->
-  <nav id="mainNavbar" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300">
+  <nav id="mainNavbar" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300 no-print">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
       <a href="#" onclick="switchView('public')" class="flex items-center gap-3 group active:scale-95 transition-transform">
         <div class="w-11 h-11 rounded-xl bg-black p-1 flex items-center justify-center shadow-md border-2 border-[#0F294A] group-hover:border-[#DC2626] transition-colors overflow-hidden">
@@ -63,12 +66,11 @@
         <a href="#tentang" class="nav-link px-3.5 py-2 rounded-xl text-slate-600 hover:text-[#0F294A] hover:bg-slate-100 active:scale-95 transition-all">Tentang</a>
         <a href="#struktur" class="nav-link px-3.5 py-2 rounded-xl text-slate-600 hover:text-[#0F294A] hover:bg-slate-100 active:scale-95 transition-all">Struktur</a>
         <a href="#galeri" class="nav-link px-3.5 py-2 rounded-xl text-slate-600 hover:text-[#0F294A] hover:bg-slate-100 active:scale-95 transition-all">Galeri</a>
-        <a href="#faq" class="nav-link px-3.5 py-2 rounded-xl text-slate-600 hover:text-[#0F294A] hover:bg-slate-100 active:scale-95 transition-all">Tanya Jawab</a>
-        <a href="#daftar-capas" class="nav-link px-4 py-2 rounded-xl bg-red-50 text-[#DC2626] hover:bg-[#DC2626] hover:text-white active:scale-95 transition-all">Daftar Capas</a>
+        <a href="#faq" class="nav-link px-3.5 py-2 rounded-xl text-slate-600 hover:text-[#0F294A] hover:bg-slate-100 active:scale-95 transition-all">Informasi</a>
       </div>
 
       <div id="authButtons" class="flex items-center gap-2.5">
-        <button onclick="document.getElementById('modalLogin').classList.remove('hidden')" class="text-sm font-bold px-4 py-2 rounded-xl border-2 border-[#0F294A] text-[#0F294A] hover:bg-[#0F294A] hover:text-white active:scale-95 transition-all">
+        <button onclick="document.getElementById('modalLogin').classList.remove('hidden')" class="text-sm font-bold px-4 py-2 rounded-xl bg-[#0F294A] text-white hover:bg-blue-900 active:scale-95 transition-all shadow-sm">
           Portal Pengurus
         </button>
       </div>
@@ -90,7 +92,7 @@
           <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Pilih Jabatan</label>
           <select id="loginRole" class="w-full border border-slate-300 rounded-xl p-3 text-sm font-bold text-[#0F294A]">
             <option value="BENDAHARA">Bendahara (Kelola Kas & Keuangan)</option>
-            <option value="SEKRETARIS">Sekretaris & PSDM (Capas, Surat, Arsip & Galeri)</option>
+            <option value="SEKRETARIS">Sekretaris & PSDM (Data Capas, Surat & Arsip)</option>
             <option value="KOORDINATOR">Koordinator / Admin (Akses Penuh)</option>
           </select>
         </div>
@@ -100,6 +102,44 @@
         </div>
         <button type="submit" class="w-full py-3 rounded-xl bg-[#0F294A] text-white font-bold hover:bg-blue-900 active:scale-95 transition shadow-md">
           Masuk ke Portal
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL EDIT CAPAS ==================== -->
+  <div id="modalEditCapas" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-t-4 border-[#0F294A]">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-extrabold text-[#0F294A]">Edit Biodata Capas / Anggota</h3>
+        <button onclick="document.getElementById('modalEditCapas').classList.add('hidden')" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-500 font-bold">✕</button>
+      </div>
+      <form onsubmit="simpanEditCapas(event)" class="space-y-3">
+        <input type="hidden" id="editCapasId">
+        <div>
+          <label class="text-xs font-bold text-slate-600">Nama Lengkap</label>
+          <input type="text" id="editCNama" required class="w-full border rounded-xl p-2.5 text-sm mt-1">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-bold text-slate-600">Kelas & Jurusan</label>
+            <input type="text" id="editCKelas" required class="w-full border rounded-xl p-2.5 text-sm mt-1">
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600">Tinggi Badan (cm)</label>
+            <input type="number" id="editCTinggi" required class="w-full border rounded-xl p-2.5 text-sm mt-1">
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-600">Nomor WhatsApp</label>
+          <input type="text" id="editCWa" required class="w-full border rounded-xl p-2.5 text-sm mt-1">
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-600">Riwayat Kesehatan</label>
+          <input type="text" id="editCPenyakit" class="w-full border rounded-xl p-2.5 text-sm mt-1">
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#0F294A] text-white font-bold text-sm hover:bg-blue-900">
+          Simpan Perubahan
         </button>
       </form>
     </div>
@@ -120,10 +160,10 @@
   </div>
 
   <!-- ====================================================================== -->
-  <!-- VIEW 1: HALAMAN PUBLIK                                                 -->
+  <!-- VIEW 1: HALAMAN PUBLIK (PROFIL & INFORMASI RESMI ORGANISASI)           -->
   <!-- ====================================================================== -->
   <main id="viewPublic">
-    <!-- 1. HERO SECTION 2 KOLOM -->
+    <!-- 1. HERO SECTION -->
     <section class="relative py-14 md:py-24 px-4 bg-hero-grid border-b border-slate-200/80 overflow-hidden">
       <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 text-center lg:text-left">
@@ -138,8 +178,8 @@
             Organisasi ekstrakurikuler resmi pengibar bendera, tata upacara sekolah, dan pembinaan karakter kepemimpinan siswa-siswi SMK Negeri Manonjaya.
           </p>
           <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-3.5 mb-10">
-            <a href="#daftar-capas" class="w-full sm:w-auto justify-center px-7 py-3.5 rounded-xl bg-[#DC2626] text-white font-bold shadow-lg shadow-red-600/25 hover:bg-red-700 hover:-translate-y-0.5 active:scale-95 transition-all flex items-center gap-2">
-              Daftar Calon Paskibra (CAPAS) ↓
+            <a href="#galeri" class="w-full sm:w-auto justify-center px-7 py-3.5 rounded-xl bg-[#0F294A] text-white font-bold shadow-lg shadow-blue-900/20 hover:bg-blue-900 hover:-translate-y-0.5 active:scale-95 transition-all flex items-center gap-2">
+              Lihat Dokumentasi Kegiatan ↓
             </a>
             <a href="https://instagram.com/paskibra.skema" target="_blank" class="w-full sm:w-auto justify-center px-6 py-3.5 rounded-xl bg-white border-2 border-slate-200 text-[#0F294A] font-bold hover:border-[#0F294A] hover:-translate-y-0.5 active:scale-95 transition-all flex items-center gap-2">
               @paskibra.skema ↗
@@ -262,20 +302,20 @@
       </div>
     </section>
 
-    <!-- 6. TANYA JAWAB INTERAKTIF (FAQ) -->
+    <!-- 6. INFORMASI & FAQ -->
     <section id="faq" class="py-16 px-4 max-w-3xl mx-auto reveal">
       <div class="text-center mb-8">
-        <span class="text-xs font-bold uppercase tracking-wider text-[#DC2626]">Informasi Calon Anggota</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#DC2626]">Informasi Organisasi</span>
         <h2 class="text-2xl md:text-3xl font-extrabold text-[#0F294A] mt-1">Pertanyaan yang Sering Diajukan</h2>
       </div>
       <div class="space-y-3">
         <details class="group bg-white border border-slate-200 rounded-2xl p-5 shadow-sm open:border-[#0F294A] transition-all">
           <summary class="font-bold text-[#0F294A] cursor-pointer list-none flex justify-between items-center">
-            Apakah ada syarat minimal tinggi badan untuk masuk BRIPASMA?
+            Bagaimana alur pendataan anggota baru BRIPASMA?
             <span class="w-7 h-7 rounded-lg bg-slate-100 text-[#DC2626] font-black flex items-center justify-center group-open:rotate-45 transition-transform">+</span>
           </summary>
           <p class="text-sm text-slate-600 mt-3 pt-3 border-t border-slate-100 leading-relaxed">
-            Tidak ada batasan kaku untuk bergabung sebagai anggota baru. Tinggi badan dicatat untuk pemetaan formasi pasukan pengibar bendera. Yang utama adalah niat, kedisiplinan, dan kesiapan fisik.
+            Pendataan Calon Paskibra (CAPAS) dilakukan secara langsung saat pertemuan perdana di sekolah dan diinputkan ke dalam sistem database internal oleh Sekretaris & Divisi PSDM.
           </p>
         </details>
         <details class="group bg-white border border-slate-200 rounded-2xl p-5 shadow-sm open:border-[#0F294A] transition-all">
@@ -287,83 +327,6 @@
             Latihan rutin dilaksanakan setiap hari Rabu dan Sabtu sepulang sekolah (pukul 15.00 WIB) di Lapangan Utama SMKN Manonjaya.
           </p>
         </details>
-        <details class="group bg-white border border-slate-200 rounded-2xl p-5 shadow-sm open:border-[#0F294A] transition-all">
-          <summary class="font-bold text-[#0F294A] cursor-pointer list-none flex justify-between items-center">
-            Apa yang harus dilakukan setelah mengisi formulir pendaftaran?
-            <span class="w-7 h-7 rounded-lg bg-slate-100 text-[#DC2626] font-black flex items-center justify-center group-open:rotate-45 transition-transform">+</span>
-          </summary>
-          <p class="text-sm text-slate-600 mt-3 pt-3 border-t border-slate-100 leading-relaxed">
-            Simpan atau cetak Kartu Tanda Peserta yang otomatis muncul setelah mendaftar, lalu pantau pengumuman kumpul perdana di papan info web ini atau Instagram <b>@paskibra.skema</b>.
-          </p>
-        </details>
-      </div>
-    </section>
-
-    <!-- 7. FORMULIR PENDAFTARAN CAPAS -->
-    <section id="daftar-capas" class="py-12 pb-20 px-4 max-w-3xl mx-auto reveal">
-      <div id="kartuPeserta" class="hidden mb-8 bg-white rounded-2xl border-2 border-[#0F294A] p-6 shadow-xl">
-        <div class="flex justify-between items-center border-b-2 border-slate-200 pb-4 mb-4">
-          <div>
-            <span class="text-xs font-bold text-[#DC2626] uppercase">Kartu Tanda Peserta Seleksi</span>
-            <h3 class="text-xl font-black text-[#0F294A]">BRIPASMA SMKN MANONJAYA</h3>
-          </div>
-          <span id="kartuNo" class="px-3.5 py-1.5 rounded-xl bg-[#0F294A] text-white font-mono font-bold text-sm"></span>
-        </div>
-        <div class="grid grid-cols-2 gap-3 text-sm mb-4">
-          <div><span class="text-slate-400 text-xs block">Nama Lengkap</span><b id="kartuNama"></b></div>
-          <div><span class="text-slate-400 text-xs block">Kelas / Jurusan</span><b id="kartuKelas"></b></div>
-          <div><span class="text-slate-400 text-xs block">Tinggi Badan</span><b id="kartuTinggi"></b></div>
-          <div><span class="text-slate-400 text-xs block">No. WhatsApp</span><b id="kartuWa"></b></div>
-        </div>
-        <div class="flex flex-wrap justify-between items-center gap-3 pt-3 border-t border-slate-100 no-print">
-          <span class="text-xs text-emerald-700 font-bold">✓ Simpan/Screenshot kartu ini untuk seleksi perdana.</span>
-          <button onclick="cetakMode('print-kartu')" class="px-4 py-2 rounded-xl bg-[#DC2626] text-white text-xs font-bold hover:bg-red-700 active:scale-95 transition">Cetak / Simpan PDF</button>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-lg p-6 md:p-9 border-t-4 border-t-[#0F294A]">
-        <span class="text-xs font-bold uppercase text-[#DC2626]">Rekrutmen Anggota Baru</span>
-        <h2 class="text-2xl md:text-3xl font-extrabold text-[#0F294A] mt-1 mb-1">Formulir Pendaftaran CAPAS</h2>
-        <p class="text-sm text-slate-500 mb-6">Isi biodata lengkap untuk mendapatkan Kartu Peserta Seleksi BRIPASMA.</p>
-
-        <form onsubmit="submitCapas(event)" class="space-y-4">
-          <div class="grid md:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Nama Lengkap</label>
-              <input type="text" id="cNama" required placeholder="Nama lengkapmu" class="w-full border border-slate-300 rounded-xl p-3 text-sm">
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Kelas & Jurusan</label>
-              <select id="cKelas" class="w-full border border-slate-300 rounded-xl p-3 text-sm">
-                <option>X TJKT 1</option><option>X TJKT 2</option>
-                <option>X PPLG 1</option><option>X PPLG 2</option>
-                <option>X TO 1</option><option>X TO 2</option>
-                <option>X AKL 1</option><option>X MPLB 1</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid md:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Tinggi Badan (cm)</label>
-              <input type="number" id="cTinggi" required placeholder="168" class="w-full border border-slate-300 rounded-xl p-3 text-sm">
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Nomor WhatsApp</label>
-              <input type="tel" id="cWa" required placeholder="0812xxxxxxxx" class="w-full border border-slate-300 rounded-xl p-3 text-sm">
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Riwayat Kesehatan / Penyakit</label>
-            <input type="text" id="cPenyakit" placeholder="Contoh: Asma / Maag / Tidak Ada" class="w-full border border-slate-300 rounded-xl p-3 text-sm">
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Motivasi Bergabung</label>
-            <textarea id="cAlasan" rows="3" required placeholder="Ceritakan alasanmu ingin bergabung dengan BRIPASMA..." class="w-full border border-slate-300 rounded-xl p-3 text-sm"></textarea>
-          </div>
-          <button type="submit" class="w-full py-3.5 rounded-xl bg-[#0F294A] text-white font-bold shadow-md hover:bg-blue-950 active:scale-95 transition-all">
-            Daftar & Buat Kartu Peserta
-          </button>
-        </form>
       </div>
     </section>
 
@@ -379,26 +342,35 @@
   </main>
 
   <!-- ==================== TOMBOL MENGAMBANG WHATSAPP PANITIA ==================== -->
-  <a id="waFloatBtn" href="https://wa.me/6285793736373?text=Halo%20Panitia%20BRIPASMA%20SMKN%20Manonjaya,%20saya%20ingin%20bertanya%20seputar%20pendaftaran%20Paskibra." target="_blank" class="fixed bottom-20 md:bottom-6 right-4 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 text-white font-bold text-xs shadow-xl shadow-emerald-600/30 hover:bg-emerald-700 hover:-translate-y-0.5 active:scale-95 transition-all no-print">
+  <a id="waFloatBtn" href="https://wa.me/6285793736373?text=Halo%20Pengurus%20BRIPASMA%20SMKN%20Manonjaya,%20saya%20ingin%20bertanya%20seputar%20kegiatan%20Paskibra." target="_blank" class="fixed bottom-20 md:bottom-6 right-4 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 text-white font-bold text-xs shadow-xl shadow-emerald-600/30 hover:bg-emerald-700 hover:-translate-y-0.5 active:scale-95 transition-all no-print">
     <span class="text-base">💬</span>
-    <span>Tanya Panitia (WA)</span>
+    <span>Hubungi Pengurus (WA)</span>
   </a>
 
   <!-- ====================================================================== -->
-  <!-- VIEW 2: PORTAL PENGURUS (LENGKAP DENGAN GENERATOR SURAT RESMI)         -->
+  <!-- VIEW 2: PORTAL PENGURUS (SISTEM MANAJEMEN DATA CAPAS & ORGANISASI)     -->
   <!-- ====================================================================== -->
   <div id="viewPortal" class="hidden max-w-6xl mx-auto px-4 py-8">
+    <!-- Header & Statistik Utama -->
     <div class="bg-[#0F294A] text-white rounded-3xl p-6 md:p-8 mb-6 shadow-lg no-print">
-      <div class="flex flex-wrap justify-between items-center gap-4 mb-6 pb-6 border-b border-blue-800/70">
+      <div class="flex flex-wrap justify-between items-center gap-4 mb-6 pb-5 border-b border-blue-800/70">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-red-400">Sistem Manajemen Internal</span>
           <h1 id="portalTitle" class="text-2xl md:text-3xl font-extrabold mt-0.5">Dashboard Pengurus</h1>
         </div>
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Database Live Terhubung</span>
+        </div>
       </div>
-      <div class="grid sm:grid-cols-3 gap-4">
+      <div class="grid sm:grid-cols-4 gap-4">
         <div class="bg-white/10 backdrop-blur rounded-2xl p-4">
-          <span class="text-xs text-blue-200 font-semibold">Total Pendaftar Capas</span>
+          <span class="text-xs text-blue-200 font-semibold">Total Data Capas</span>
           <p id="statCapas" class="text-2xl font-black mt-1">0</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur rounded-2xl p-4">
+          <span class="text-xs text-blue-200 font-semibold">Diterima Anggota</span>
+          <p id="statDiterima" class="text-2xl font-black mt-1 text-sky-300">0</p>
         </div>
         <div class="bg-white/10 backdrop-blur rounded-2xl p-4">
           <span class="text-xs text-blue-200 font-semibold">Saldo Kas BRIPASMA</span>
@@ -411,8 +383,21 @@
       </div>
     </div>
 
+    <!-- Panel Grafik Statistik Interaktif -->
+    <div class="grid md:grid-cols-2 gap-6 mb-6 no-print">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <h3 class="text-sm font-extrabold text-[#0F294A] mb-3">Sebaran Capas Berdasarkan Jurusan</h3>
+        <div class="h-48"><canvas id="chartJurusan"></canvas></div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <h3 class="text-sm font-extrabold text-[#0F294A] mb-3">Ringkasan Arus Kas (Masuk vs Keluar)</h3>
+        <div class="h-48"><canvas id="chartKas"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Menu Navigasi Tab -->
     <div class="flex gap-2 border-b border-slate-200 mb-6 overflow-x-auto text-sm font-bold no-print">
-      <button onclick="switchTab('capas')" class="tab-btn px-4 py-3 border-b-2 border-[#DC2626] text-[#0F294A] whitespace-nowrap" data-tab="capas">Data Capas</button>
+      <button onclick="switchTab('capas')" class="tab-btn px-4 py-3 border-b-2 border-[#DC2626] text-[#0F294A] whitespace-nowrap" data-tab="capas">Kelola Data Capas</button>
       <button onclick="switchTab('surat')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="surat">Buat Surat Resmi</button>
       <button onclick="switchTab('arsip')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="arsip">Arsip Sekretaris</button>
       <button onclick="switchTab('kas')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="kas">Rekap Kas Bendahara</button>
@@ -422,24 +407,68 @@
       <button onclick="switchTab('info')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 whitespace-nowrap" data-tab="info">Pengumuman</button>
     </div>
 
-    <!-- Tab Capas -->
-    <div id="tab-capas" class="tab-content bg-white border rounded-2xl p-6 overflow-x-auto shadow-sm">
-      <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
-        <h2 class="text-lg font-bold text-[#0F294A]">Database Calon Paskibra</h2>
-        <button onclick="exportCapasCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 active:scale-95 transition">
-          📥 Download Excel Capas (.CSV)
-        </button>
+    <!-- ==================== TAB 1: KELOLA DATA CAPAS (INPUT + SEARCH + CRUD) ==================== -->
+    <div id="tab-capas" class="tab-content space-y-6">
+      <!-- Form Input Data Capas Baru oleh Pengurus -->
+      <form id="formInputCapas" onsubmit="submitCapasAdmin(event)" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-extrabold text-[#0F294A]">+ Input Data Capas / Anggota Baru</h3>
+          <span class="text-[11px] font-semibold text-slate-400">Nomor registrasi dibuat otomatis</span>
+        </div>
+        <div class="grid sm:grid-cols-2 md:grid-cols-6 gap-3">
+          <input type="text" id="inNama" required placeholder="Nama Lengkap" class="md:col-span-2 border rounded-xl p-2.5 text-sm">
+          <select id="inKelas" class="border rounded-xl p-2.5 text-sm font-semibold">
+            <option>X TJKT 1</option><option>X TJKT 2</option>
+            <option>X PPLG 1</option><option>X PPLG 2</option>
+            <option>X TO 1</option><option>X TO 2</option>
+            <option>X AKL 1</option><option>X MPLB 1</option>
+          </select>
+          <input type="number" id="inTinggi" required placeholder="Tinggi (cm)" class="border rounded-xl p-2.5 text-sm">
+          <input type="tel" id="inWa" required placeholder="No. WA (08...)" class="border rounded-xl p-2.5 text-sm">
+          <input type="text" id="inPenyakit" placeholder="Kesehatan (Sehat/Asma)" class="border rounded-xl p-2.5 text-sm">
+        </div>
+        <div class="mt-3 flex justify-end">
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#0F294A] text-white font-bold text-xs hover:bg-blue-900 active:scale-95 transition">
+            + Simpan Data Capas
+          </button>
+        </div>
+      </form>
+
+      <!-- Tabel Database Capas + Search Bar + Filter -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 overflow-x-auto shadow-sm">
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+          <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[260px]">
+            <input type="text" id="searchCapas" oninput="renderCapasTable()" placeholder="🔍 Cari nama, no. reg, atau kelas..." class="border border-slate-300 rounded-xl px-3.5 py-2 text-xs w-full sm:w-64">
+            <select id="filterStatusCapas" onchange="renderCapasTable()" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-[#0F294A]">
+              <option value="ALL">Semua Status</option>
+              <option value="Menunggu Seleksi">Menunggu Seleksi</option>
+              <option value="Diterima Anggota">Diterima Anggota</option>
+            </select>
+          </div>
+          <button onclick="exportCapasCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 active:scale-95 transition">
+            📥 Download Excel Capas (.CSV)
+          </button>
+        </div>
+
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-50 border-b">
+            <tr>
+              <th class="p-3">No. Reg</th>
+              <th class="p-3">Nama & Kelas</th>
+              <th class="p-3">Tinggi & Kesehatan</th>
+              <th class="p-3">WhatsApp</th>
+              <th class="p-3">Status</th>
+              <th class="p-3 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tableCapas"></tbody>
+        </table>
       </div>
-      <table class="w-full text-left text-sm">
-        <thead class="bg-slate-50 border-b"><tr><th class="p-3">No. Reg</th><th class="p-3">Nama & Kelas</th><th class="p-3">Tinggi & Kesehatan</th><th class="p-3">WhatsApp</th><th class="p-3">Status</th></tr></thead>
-        <tbody id="tableCapas"></tbody>
-      </table>
     </div>
 
-    <!-- ==================== TAB BARU: GENERATOR SURAT RESMI ==================== -->
+    <!-- ==================== TAB 2: GENERATOR SURAT RESMI ==================== -->
     <div id="tab-surat" class="tab-content hidden">
       <div class="grid lg:grid-cols-12 gap-6 items-start">
-        <!-- Panel Kiri: Form Pengisian Surat -->
         <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3.5 no-print">
           <div>
             <span class="text-[11px] font-bold uppercase text-[#DC2626]">Sekretaris Digital</span>
@@ -479,7 +508,7 @@
 
           <div>
             <label class="text-xs font-bold text-slate-600">Tanggal Surat (Manonjaya, ...)</label>
-            <input type="text" id="sTanggal" oninput="updateSuratPreview()" value="12 Desember 2026" class="w-full border rounded-xl p-2 text-sm mt-1">
+            <input type="text" id="sTanggal" oninput="updateSuratPreview()" value="14 Desember 2026" class="w-full border rounded-xl p-2 text-sm mt-1">
           </div>
 
           <div>
@@ -509,11 +538,8 @@
           </div>
         </div>
 
-        <!-- Panel Kanan: Live Preview Kertas Surat A4 -->
         <div class="lg:col-span-7 overflow-x-auto">
           <div id="areaCetakSurat" class="font-surat bg-white border border-slate-300 shadow-lg p-8 md:p-12 min-w-[620px] text-black leading-relaxed text-[12pt]">
-            
-            <!-- KOP SURAT RESMI -->
             <div class="flex items-center justify-between gap-4 pb-3 border-b-4 border-double border-black">
               <img src="logo-bripasma-transparan.png" alt="Logo BRIPASMA" class="w-24 h-20 object-contain">
               <div class="text-center flex-1 leading-tight">
@@ -523,27 +549,24 @@
                 <p class="text-[9.5pt] mt-1">Jl. Raya Gunungtanjung Km. 2,5, Desa Margahayu, Kec. Manonjaya, Kab. Tasikmalaya, Jawa Barat 46197</p>
                 <p class="text-[9pt] italic">Instagram: @paskibra.skema • Email: bripasma.skema@gmail.com</p>
               </div>
-              <div class="w-16"></div>
+              <div class="w-12"></div>
             </div>
 
-            <!-- TANGGAL & NOMOR SURAT -->
             <div class="mt-5 flex justify-between items-start text-[11.5pt]">
               <table class="leading-snug">
                 <tr><td class="w-24">Nomor</td><td class="w-4">:</td><td id="prevNomor" class="font-bold">001/BRIPASMA-SKEMA/XII/2026</td></tr>
                 <tr><td>Lampiran</td><td>:</td><td id="prevLampiran">1 (Satu) Berkas</td></tr>
                 <tr><td>Perihal</td><td>:</td><td id="prevPerihal" class="font-bold underline">Permohonan Dispensasi Siswa</td></tr>
               </table>
-              <p>Manonjaya, <span id="prevTanggal">12 Desember 2026</span></p>
+              <p>Manonjaya, <span id="prevTanggal">14 Desember 2026</span></p>
             </div>
 
-            <!-- TUJUAN SURAT -->
             <div class="mt-6 text-[11.5pt] leading-snug">
               <p>Kepada Yth.</p>
               <p id="prevTujuan" class="font-bold">Wakil Kepala Sekolah Bidang Kesiswaan SMKN Manonjaya</p>
               <p>di Tempat</p>
             </div>
 
-            <!-- ISI SURAT -->
             <div class="mt-6 text-[11.5pt] text-justify space-y-3">
               <p><i>Assalamu’alaikum Warahmatullahi Wabarakatuh,</i></p>
               <p id="prevPembuka" class="indent-8"></p>
@@ -558,7 +581,6 @@
               <p><i>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</i></p>
             </div>
 
-            <!-- KOLOM TANDA TANGAN PENGURUS & PEMBINA -->
             <div class="mt-10 text-[11.5pt]">
               <div class="grid grid-cols-2 text-center">
                 <div>
@@ -580,13 +602,12 @@
                 <p id="prevTtdPembina" class="font-bold underline">Pembina BRIPASMA SMKN Manonjaya</p>
               </div>
             </div>
-
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Tab Arsip Sekretaris -->
+    <!-- ==================== TAB 3: ARSIP SEKRETARIS (DENGAN HAPUS) ==================== -->
     <div id="tab-arsip" class="tab-content hidden space-y-6">
       <form id="formArsip" onsubmit="submitArsip(event)" class="bg-white border rounded-2xl p-5 grid md:grid-cols-5 gap-3 shadow-sm">
         <input type="text" id="aNo" required placeholder="No. Surat (001/BRIPASMA)" class="border rounded-xl p-2 text-xs">
@@ -596,14 +617,17 @@
         <button type="submit" class="rounded-xl bg-[#0F294A] text-white font-bold text-xs py-2.5">+ Simpan Arsip</button>
       </form>
       <div class="bg-white border rounded-2xl overflow-x-auto shadow-sm">
-        <table class="w-full text-left text-sm"><thead class="bg-slate-50 border-b"><tr><th class="p-3">No. Surat</th><th class="p-3">Judul</th><th class="p-3">Kategori</th><th class="p-3 text-right">Berkas</th></tr></thead><tbody id="tableArsip"></tbody></table>
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-50 border-b"><tr><th class="p-3">No. Surat</th><th class="p-3">Judul</th><th class="p-3">Kategori</th><th class="p-3 text-right">Berkas & Aksi</th></tr></thead>
+          <tbody id="tableArsip"></tbody>
+        </table>
       </div>
     </div>
 
-    <!-- Tab Kas Bendahara -->
+    <!-- ==================== TAB 4: REKAP KAS BENDAHARA (SEARCH + HAPUS) ==================== -->
     <div id="tab-kas" class="tab-content hidden space-y-6">
-      <div class="flex justify-between items-center">
-        <h2 class="text-lg font-bold text-[#0F294A]">Buku Kas Organisasi</h2>
+      <div class="flex flex-wrap justify-between items-center gap-3">
+        <input type="text" id="searchKas" oninput="renderKasTable()" placeholder="🔍 Cari keterangan transaksi kas..." class="border border-slate-300 rounded-xl px-3.5 py-2 text-xs w-full sm:w-64">
         <button onclick="exportKasCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 active:scale-95 transition">
           📥 Download Laporan Kas (.CSV)
         </button>
@@ -618,11 +642,14 @@
         <button type="submit" class="rounded-xl bg-[#DC2626] text-white font-bold text-sm py-2.5">+ Catat Kas</button>
       </form>
       <div class="bg-white border rounded-2xl overflow-x-auto shadow-sm">
-        <table class="w-full text-left text-sm"><thead class="bg-slate-50 border-b"><tr><th class="p-3">Tanggal</th><th class="p-3">Keterangan</th><th class="p-3">Nominal</th></tr></thead><tbody id="tableKas"></tbody></table>
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-50 border-b"><tr><th class="p-3">Tanggal</th><th class="p-3">Keterangan</th><th class="p-3">Nominal</th><th class="p-3 text-right">Aksi</th></tr></thead>
+          <tbody id="tableKas"></tbody>
+        </table>
       </div>
     </div>
 
-    <!-- Tab Absensi -->
+    <!-- ==================== TAB 5: ABSENSI LATIHAN (DENGAN HAPUS) ==================== -->
     <div id="tab-absensi" class="tab-content hidden space-y-6">
       <form id="formAbsen" onsubmit="submitAbsen(event)" class="bg-white border rounded-2xl p-5 grid md:grid-cols-5 gap-3 shadow-sm">
         <input type="date" id="abTgl" required class="border rounded-xl p-2 text-sm">
@@ -634,7 +661,7 @@
       <div id="listAbsensi" class="space-y-3"></div>
     </div>
 
-    <!-- Tab Galeri -->
+    <!-- ==================== TAB 6: GALERI IG ==================== -->
     <div id="tab-galeri" class="tab-content hidden space-y-6">
       <form id="formGaleri" onsubmit="submitGaleri(event)" class="bg-white border rounded-2xl p-5 grid md:grid-cols-4 gap-3 shadow-sm">
         <input type="file" id="gFile" accept="image/*" required class="border rounded-xl p-1.5 text-xs">
@@ -645,7 +672,7 @@
       <div id="adminGaleriList" class="grid sm:grid-cols-3 gap-4"></div>
     </div>
 
-    <!-- Tab Identitas Pengurus & Nomor WA -->
+    <!-- ==================== TAB 7: IDENTITAS PENGURUS & WA ==================== -->
     <div id="tab-pengurus" class="tab-content hidden bg-white border rounded-2xl p-6 shadow-sm">
       <h2 class="text-lg font-bold text-[#0F294A] mb-1">Identitas Pengurus Inti & Nomor WA Panitia</h2>
       <p class="text-xs text-slate-500 mb-5">Data ini akan tampil otomatis di Struktur Organisasi halaman depan, tombol WhatsApp, dan tanda tangan Generator Surat Resmi.</p>
@@ -700,23 +727,23 @@
       </form>
     </div>
 
-    <!-- Tab Pengumuman -->
+    <!-- ==================== TAB 8: PENGUMUMAN (DENGAN HAPUS) ==================== -->
     <div id="tab-info" class="tab-content hidden space-y-6">
       <form id="formInfo" onsubmit="submitInfo(event)" class="bg-white border rounded-2xl p-5 space-y-3 shadow-sm">
         <input type="text" id="iJudul" required placeholder="Judul Pengumuman" class="w-full border rounded-xl p-3 text-sm">
         <textarea id="iIsi" rows="2" required placeholder="Isi pengumuman / jadwal latihan..." class="w-full border rounded-xl p-3 text-sm"></textarea>
         <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#0F294A] text-white font-bold text-sm">Terbitkan Pengumuman</button>
       </form>
+      <div id="adminInfoList" class="space-y-3"></div>
     </div>
   </div>
 
   <!-- BOTTOM NAV KHUSUS HP -->
-  <div id="mobileNav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 px-2 py-1.5 grid grid-cols-5 text-center text-[10px] font-bold">
+  <div id="mobileNav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 px-2 py-1.5 grid grid-cols-4 text-center text-[10px] font-bold no-print">
     <a href="#tentang" class="nav-link py-1.5 rounded-xl text-slate-600"><span class="block text-sm">🛡️</span>Tentang</a>
     <a href="#struktur" class="nav-link py-1.5 rounded-xl text-slate-600"><span class="block text-sm">👥</span>Struktur</a>
     <a href="#galeri" class="nav-link py-1.5 rounded-xl text-slate-600"><span class="block text-sm">📸</span>Galeri</a>
-    <a href="#faq" class="nav-link py-1.5 rounded-xl text-slate-600"><span class="block text-sm">❓</span>FAQ</a>
-    <a href="#daftar-capas" class="nav-link py-1.5 rounded-xl bg-red-50 text-[#DC2626]"><span class="block text-sm">📝</span>Daftar</a>
+    <a href="#faq" class="nav-link py-1.5 rounded-xl text-slate-600"><span class="block text-sm">❓</span>Info</a>
   </div>
 
   <!-- ==================== FIREBASE & INTERACTION SCRIPT ==================== -->
@@ -740,11 +767,20 @@
     let currentRole = null;
     let cachedCapas = [];
     let cachedKas = [];
+    let chartJurusanInst = null;
+    let chartKasInst = null;
     const PINS = { BENDAHARA: '1122', SEKRETARIS: '3344', KOORDINATOR: '9999' };
 
-    // Fungsi Cetak Selektif (Kartu Peserta vs Surat Resmi A4)
+    window.showToast = (msg) => {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastText').textContent = msg;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      setTimeout(() => { box.classList.add('hidden'); box.classList.remove('flex'); }, 2800);
+    };
+
     window.cetakMode = (mode) => {
-      document.body.classList.remove('print-kartu', 'print-surat');
+      document.body.classList.remove('print-surat');
       document.body.classList.add(mode);
       window.print();
     };
@@ -819,17 +855,10 @@
       if (currentRole !== 'SEKRETARIS' && currentRole !== 'KOORDINATOR') return alert('Khusus Sekretaris / Koordinator!');
       const no = document.getElementById('sNomor').value;
       const judul = document.getElementById('sPerihal').value + ' (' + document.getElementById('sTanggal').value + ')';
-      await addDoc(collection(db, 'arsip'), {
-        no,
-        judul,
-        kat: 'Surat Keluar',
-        link: '',
-        createdAt: Date.now()
-      });
-      alert('Nomor surat berhasil dicatat ke tab Arsip Sekretaris!');
+      await addDoc(collection(db, 'arsip'), { no, judul, kat: 'Surat Keluar', link: '', createdAt: Date.now() });
+      showToast('Nomor surat dicatat ke Arsip Sekretaris!');
     };
 
-    // Inisialisasi template pertama saat halaman dimuat
     applySuratTemplate();
 
     window.bukaLightbox = (url, kat, cap) => {
@@ -854,6 +883,7 @@
         `;
         const canKas = (role === 'BENDAHARA' || role === 'KOORDINATOR');
         const canSek = (role === 'SEKRETARIS' || role === 'KOORDINATOR');
+        document.getElementById('formInputCapas').style.display = canSek ? 'block' : 'none';
         document.getElementById('formKas').style.display = canKas ? 'grid' : 'none';
         document.getElementById('formAbsen').style.display = canSek ? 'grid' : 'none';
         document.getElementById('formGaleri').style.display = canSek ? 'grid' : 'none';
@@ -862,6 +892,7 @@
         document.getElementById('formInfo').style.display = canSek ? 'block' : 'none';
         switchView('portal');
         if (role === 'BENDAHARA') switchTab('kas');
+        showToast('Berhasil masuk sebagai ' + role);
       } else {
         alert('PIN Salah!');
       }
@@ -929,34 +960,109 @@
       });
     }
 
-    window.submitCapas = async (e) => {
+    // CRUD CAPAS OLEH PENGURUS
+    window.submitCapasAdmin = async (e) => {
       e.preventDefault();
+      if (currentRole !== 'SEKRETARIS' && currentRole !== 'KOORDINATOR') return alert('Khusus Sekretaris / Koordinator!');
       const noReg = 'REG-' + Math.floor(100 + Math.random() * 900);
-      const data = {
+      await addDoc(collection(db, 'capas'), {
         noReg,
-        nama: document.getElementById('cNama').value,
-        kelas: document.getElementById('cKelas').value,
-        tinggi: document.getElementById('cTinggi').value,
-        wa: document.getElementById('cWa').value,
-        penyakit: document.getElementById('cPenyakit').value || 'Tidak Ada',
-        alasan: document.getElementById('cAlasan').value,
+        nama: document.getElementById('inNama').value,
+        kelas: document.getElementById('inKelas').value,
+        tinggi: document.getElementById('inTinggi').value,
+        wa: document.getElementById('inWa').value,
+        penyakit: document.getElementById('inPenyakit').value || 'Sehat / Tidak Ada',
         status: 'Menunggu Seleksi',
         createdAt: Date.now()
-      };
-      await addDoc(collection(db, 'capas'), data);
-      document.getElementById('kartuNo').textContent = noReg;
-      document.getElementById('kartuNama').textContent = data.nama;
-      document.getElementById('kartuKelas').textContent = data.kelas;
-      document.getElementById('kartuTinggi').textContent = data.tinggi + ' cm';
-      document.getElementById('kartuWa').textContent = data.wa;
-      document.getElementById('kartuPeserta').classList.remove('hidden');
-      document.getElementById('kartuPeserta').scrollIntoView();
+      });
       e.target.reset();
+      showToast('Data Capas baru ditambahkan (' + noReg + ')');
+    };
+
+    window.bukaEditCapas = (id) => {
+      if (currentRole !== 'SEKRETARIS' && currentRole !== 'KOORDINATOR') return alert('Khusus Sekretaris / Koordinator!');
+      const item = cachedCapas.find(c => c.id === id);
+      if (!item) return;
+      document.getElementById('editCapasId').value = id;
+      document.getElementById('editCNama').value = item.nama;
+      document.getElementById('editCKelas').value = item.kelas;
+      document.getElementById('editCTinggi').value = item.tinggi;
+      document.getElementById('editCWa').value = item.wa;
+      document.getElementById('editCPenyakit').value = item.penyakit;
+      document.getElementById('modalEditCapas').classList.remove('hidden');
+    };
+
+    window.simpanEditCapas = async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editCapasId').value;
+      await updateDoc(doc(db, 'capas', id), {
+        nama: document.getElementById('editCNama').value,
+        kelas: document.getElementById('editCKelas').value,
+        tinggi: document.getElementById('editCTinggi').value,
+        wa: document.getElementById('editCWa').value,
+        penyakit: document.getElementById('editCPenyakit').value
+      });
+      document.getElementById('modalEditCapas').classList.add('hidden');
+      showToast('Biodata Capas diperbarui');
     };
 
     window.updateStatusCapas = async (id, val) => {
       if (currentRole !== 'SEKRETARIS' && currentRole !== 'KOORDINATOR') return alert('Khusus Sekretaris / Koordinator!');
       await updateDoc(doc(db, 'capas', id), { status: val });
+      showToast('Status diubah menjadi ' + val);
+    };
+
+    window.hapusDoc = async (colName, id, label) => {
+      if (colName === 'keuangan' && currentRole !== 'BENDAHARA' && currentRole !== 'KOORDINATOR') return alert('Khusus Bendahara / Koordinator!');
+      if (colName !== 'keuangan' && currentRole !== 'SEKRETARIS' && currentRole !== 'KOORDINATOR') return alert('Khusus Sekretaris / Koordinator!');
+      if (confirm('Hapus data ' + label + ' ini secara permanen?')) {
+        await deleteDoc(doc(db, colName, id));
+        showToast('Data ' + label + ' dihapus');
+      }
+    };
+
+    window.renderCapasTable = () => {
+      const q = (document.getElementById('searchCapas').value || '').toLowerCase();
+      const st = document.getElementById('filterStatusCapas').value;
+      const filtered = cachedCapas.filter(c => {
+        const matchText = c.nama.toLowerCase().includes(q) || c.kelas.toLowerCase().includes(q) || c.noReg.toLowerCase().includes(q);
+        const matchSt = st === 'ALL' || c.status === st;
+        return matchText && matchSt;
+      });
+
+      document.getElementById('tableCapas').innerHTML = filtered.length ? filtered.map(c => `
+        <tr class="border-b hover:bg-slate-50/70">
+          <td class="p-3 font-mono text-xs font-bold text-[#DC2626]">${c.noReg}</td>
+          <td class="p-3"><b>${c.nama}</b><br><span class="text-xs text-slate-500">${c.kelas}</span></td>
+          <td class="p-3">${c.tinggi} cm<br><span class="text-xs text-slate-400">${c.penyakit}</span></td>
+          <td class="p-3">${c.wa}</td>
+          <td class="p-3">
+            <select onchange="updateStatusCapas('${c.id}', this.value)" class="border rounded-lg p-1.5 text-xs font-bold ${c.status=='Diterima Anggota'?'bg-emerald-50 text-emerald-700 border-emerald-200':''}">
+              <option ${c.status=='Menunggu Seleksi'?'selected':''}>Menunggu Seleksi</option>
+              <option ${c.status=='Diterima Anggota'?'selected':''}>Diterima Anggota</option>
+            </select>
+          </td>
+          <td class="p-3 text-right space-x-1 whitespace-nowrap">
+            <button onclick="bukaEditCapas('${c.id}')" class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#0F294A] text-xs font-bold hover:bg-blue-100">Edit</button>
+            <button onclick="hapusDoc('capas', '${c.id}', 'Capas')" class="px-2.5 py-1 rounded-lg bg-red-50 text-[#DC2626] text-xs font-bold hover:bg-red-100">Hapus</button>
+          </td>
+        </tr>
+      `).join('') : `<tr><td colspan="6" class="p-6 text-center text-xs text-slate-400">Tidak ada data Capas yang cocok.</td></tr>`;
+    };
+
+    window.renderKasTable = () => {
+      const q = (document.getElementById('searchKas').value || '').toLowerCase();
+      const filtered = cachedKas.filter(k => k.ket.toLowerCase().includes(q) || k.tgl.includes(q));
+      document.getElementById('tableKas').innerHTML = filtered.length ? filtered.map(k => `
+        <tr class="border-b hover:bg-slate-50/70">
+          <td class="p-3 text-slate-500">${k.tgl}</td>
+          <td class="p-3 font-medium">${k.ket}</td>
+          <td class="p-3 font-bold ${k.jenis=='MASUK'?'text-emerald-600':'text-[#DC2626]'}">${k.jenis=='MASUK'?'+':'-'} Rp ${k.nom.toLocaleString('id-ID')}</td>
+          <td class="p-3 text-right">
+            <button onclick="hapusDoc('keuangan', '${k.id}', 'Kas')" class="px-2.5 py-1 rounded-lg bg-red-50 text-[#DC2626] text-xs font-bold hover:bg-red-100">Hapus</button>
+          </td>
+        </tr>
+      `).join('') : `<tr><td colspan="4" class="p-6 text-center text-xs text-slate-400">Belum ada catatan kas.</td></tr>`;
     };
 
     window.submitKas = async (e) => {
@@ -969,6 +1075,7 @@
         createdAt: Date.now()
       });
       e.target.reset();
+      showToast('Transaksi kas tercatat');
     };
 
     window.submitAbsen = async (e) => {
@@ -981,6 +1088,7 @@
         createdAt: Date.now()
       });
       e.target.reset();
+      showToast('Absensi latihan tersimpan');
     };
 
     window.submitGaleri = async (e) => {
@@ -995,10 +1103,7 @@
         createdAt: Date.now()
       });
       e.target.reset();
-    };
-
-    window.hapusGaleri = async (id) => {
-      if (confirm('Hapus foto ini?')) await deleteDoc(doc(db, 'galeri', id));
+      showToast('Foto diunggah ke galeri');
     };
 
     window.submitArsip = async (e) => {
@@ -1011,6 +1116,7 @@
         createdAt: Date.now()
       });
       e.target.reset();
+      showToast('Dokumen ditambahkan ke arsip');
     };
 
     window.submitPengurus = async (e) => {
@@ -1028,7 +1134,7 @@
         pelatih: document.getElementById('pPelatih').value || 'Koordinator PSDM',
         pelatihKls: document.getElementById('pPelatihKls').value || 'Divisi Kepelatihan'
       });
-      alert('Identitas pengurus, tanda tangan surat & nomor WA berhasil diperbarui!');
+      showToast('Identitas pengurus & tanda tangan surat diperbarui!');
     };
 
     window.submitInfo = async (e) => {
@@ -1040,8 +1146,50 @@
         createdAt: Date.now()
       });
       e.target.reset();
-      alert('Pengumuman diterbitkan!');
+      showToast('Pengumuman diterbitkan!');
     };
+
+    // Update Grafik Chart.js
+    function updateChartJurusan() {
+      const counts = { TJKT: 0, PPLG: 0, TO: 0, AKL: 0, MPLB: 0 };
+      cachedCapas.forEach(c => {
+        Object.keys(counts).forEach(jur => {
+          if (c.kelas.toUpperCase().includes(jur)) counts[jur]++;
+        });
+      });
+      const ctx = document.getElementById('chartJurusan').getContext('2d');
+      if (chartJurusanInst) chartJurusanInst.destroy();
+      chartJurusanInst = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: Object.keys(counts),
+          datasets: [{
+            label: 'Jumlah Capas',
+            data: Object.values(counts),
+            backgroundColor: ['#0F294A', '#DC2626', '#1D4ED8', '#059669', '#D97706'],
+            borderRadius: 6
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+      });
+    }
+
+    function updateChartKas(masuk, keluar) {
+      const ctx = document.getElementById('chartKas').getContext('2d');
+      if (chartKasInst) chartKasInst.destroy();
+      chartKasInst = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Kas Masuk (Rp)', 'Kas Keluar (Rp)'],
+          datasets: [{
+            data: [masuk || 1, keluar || 0],
+            backgroundColor: ['#059669', '#DC2626'],
+            borderWidth: 0
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right' } } }
+      });
+    }
 
     // Listeners Real-Time
     onSnapshot(doc(db, 'pengaturan', 'struktur'), snap => {
@@ -1057,14 +1205,12 @@
         document.getElementById('dispBendaharaKelas').textContent = s.bendaharaKls;
         document.getElementById('dispPelatih').textContent = s.pelatih;
         document.getElementById('dispPelatihKelas').textContent = s.pelatihKls;
-        document.getElementById('waFloatBtn').href = `https://wa.me/${s.wa}?text=Halo%20Panitia%20BRIPASMA%20SMKN%20Manonjaya,%20saya%20ingin%20bertanya%20seputar%20pendaftaran%20Paskibra.`;
+        document.getElementById('waFloatBtn').href = `https://wa.me/${s.wa}?text=Halo%20Pengurus%20BRIPASMA%20SMKN%20Manonjaya,%20saya%20ingin%20bertanya%20seputar%20kegiatan%20Paskibra.`;
 
-        // Sinkronisasi otomatis ke Tanda Tangan Generator Surat
         document.getElementById('prevTtdKoordinator').textContent = s.komandan;
         document.getElementById('prevTtdSekretaris').textContent = s.sekretaris;
         document.getElementById('prevTtdPembina').textContent = s.pembina;
         
-        // Isi form edit di dashboard
         document.getElementById('pPeriode').value = s.periode;
         document.getElementById('pWa').value = s.wa;
         document.getElementById('pPembina').value = s.pembina;
@@ -1080,29 +1226,29 @@
     });
 
     onSnapshot(query(collection(db, 'capas'), orderBy('createdAt', 'desc')), snap => {
-      cachedCapas = snap.docs.map(d => d.data());
+      cachedCapas = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       document.getElementById('statCapas').textContent = snap.size + ' Siswa';
-      document.getElementById('tableCapas').innerHTML = snap.docs.map(d => {
-        const c = d.data();
-        return `<tr class="border-b"><td class="p-3 font-mono text-xs font-bold text-[#DC2626]">${c.noReg}</td><td class="p-3"><b>${c.nama}</b><br><span class="text-xs text-slate-500">${c.kelas}</span></td><td class="p-3">${c.tinggi} cm<br><span class="text-xs text-slate-400">${c.penyakit}</span></td><td class="p-3">${c.wa}</td><td class="p-3"><select onchange="updateStatusCapas('${d.id}', this.value)" class="border rounded-lg p-1.5 text-xs font-bold"><option ${c.status=='Menunggu Seleksi'?'selected':''}>Menunggu Seleksi</option><option ${c.status=='Diterima Anggota'?'selected':''}>Diterima Anggota</option></select></td></tr>`;
-      }).join('');
+      document.getElementById('statDiterima').textContent = cachedCapas.filter(c => c.status === 'Diterima Anggota').length + ' Anggota';
+      renderCapasTable();
+      updateChartJurusan();
     });
 
     onSnapshot(query(collection(db, 'keuangan'), orderBy('createdAt', 'desc')), snap => {
-      cachedKas = snap.docs.map(d => d.data());
-      let saldo = 0;
-      document.getElementById('tableKas').innerHTML = snap.docs.map(d => {
-        const k = d.data();
-        saldo += k.jenis === 'MASUK' ? k.nom : -k.nom;
-        return `<tr class="border-b"><td class="p-3 text-slate-500">${k.tgl}</td><td class="p-3 font-medium">${k.ket}</td><td class="p-3 font-bold ${k.jenis=='MASUK'?'text-emerald-600':'text-[#DC2626]'}">${k.jenis=='MASUK'?'+':'-'} Rp ${k.nom.toLocaleString('id-ID')}</td></tr>`;
-      }).join('');
-      document.getElementById('statKas').textContent = 'Rp ' + saldo.toLocaleString('id-ID');
+      cachedKas = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      let masuk = 0, keluar = 0;
+      cachedKas.forEach(k => {
+        if (k.jenis === 'MASUK') masuk += k.nom;
+        else keluar += k.nom;
+      });
+      document.getElementById('statKas').textContent = 'Rp ' + (masuk - keluar).toLocaleString('id-ID');
+      renderKasTable();
+      updateChartKas(masuk, keluar);
     });
 
     onSnapshot(query(collection(db, 'absensi'), orderBy('createdAt', 'desc')), snap => {
       document.getElementById('listAbsensi').innerHTML = snap.docs.map(d => {
         const a = d.data();
-        return `<div class="p-4 rounded-xl border bg-white flex justify-between items-center"><div><span class="text-xs font-bold text-[#DC2626]">${a.tgl}</span><h4 class="font-bold text-[#0F294A]">${a.materi}</h4></div><div class="flex gap-2 text-xs font-bold"><span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700">Hadir: ${a.hadir}</span><span class="px-3 py-1 rounded-full bg-red-50 text-[#DC2626]">Izin/Alfa: ${a.alfa}</span></div></div>`;
+        return `<div class="p-4 rounded-xl border bg-white flex flex-wrap justify-between items-center gap-2"><div><span class="text-xs font-bold text-[#DC2626]">${a.tgl}</span><h4 class="font-bold text-[#0F294A]">${a.materi}</h4></div><div class="flex items-center gap-2 text-xs font-bold"><span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700">Hadir: ${a.hadir}</span><span class="px-3 py-1 rounded-full bg-red-50 text-[#DC2626]">Izin/Alfa: ${a.alfa}</span><button onclick="hapusDoc('absensi', '${d.id}', 'Absensi')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-[#DC2626] hover:bg-red-100">Hapus</button></div></div>`;
       }).join('');
     });
 
@@ -1110,8 +1256,8 @@
       document.getElementById('statArsip').textContent = snap.size + ' Berkas';
       document.getElementById('tableArsip').innerHTML = snap.docs.map(d => {
         const a = d.data();
-        const btnFile = a.link ? `<a href="${a.link}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Buka Berkas ↗</a>` : `<span class="text-xs text-slate-400 italic">Log Surat</span>`;
-        return `<tr class="border-b"><td class="p-3 font-mono text-xs font-bold text-[#0F294A]">${a.no}</td><td class="p-3 font-semibold">${a.judul}</td><td class="p-3"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-[#0F294A]">${a.kat}</span></td><td class="p-3 text-right">${btnFile}</td></tr>`;
+        const btnFile = a.link ? `<a href="${a.link}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Buka ↗</a>` : `<span class="text-xs text-slate-400 italic">Log Surat</span>`;
+        return `<tr class="border-b"><td class="p-3 font-mono text-xs font-bold text-[#0F294A]">${a.no}</td><td class="p-3 font-semibold">${a.judul}</td><td class="p-3"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-[#0F294A]">${a.kat}</span></td><td class="p-3 text-right space-x-1 whitespace-nowrap">${btnFile}<button onclick="hapusDoc('arsip', '${d.id}', 'Arsip')" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-[#DC2626] text-xs font-bold">Hapus</button></td></tr>`;
       }).join('');
     });
 
@@ -1122,6 +1268,10 @@
           return `<div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#0F294A] rounded-2xl p-5 mb-3 shadow-sm"><div class="flex items-center gap-2 mb-1"><span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase bg-red-100 text-[#DC2626]">Info & Jadwal</span><span class="text-xs font-semibold text-slate-400">${i.tgl}</span></div><h3 class="font-bold text-lg text-[#0F294A]">${i.judul}</h3><p class="text-sm text-slate-600 mt-1">${i.isi}</p></div>`;
         }).join('');
       }
+      document.getElementById('adminInfoList').innerHTML = snap.docs.map(d => {
+        const i = d.data();
+        return `<div class="p-4 rounded-xl border bg-white flex justify-between items-center gap-3"><div><span class="text-xs text-slate-400">${i.tgl}</span><h4 class="font-bold text-[#0F294A]">${i.judul}</h4><p class="text-xs text-slate-600">${i.isi}</p></div><button onclick="hapusDoc('pengumuman', '${d.id}', 'Pengumuman')" class="px-3 py-1.5 rounded-lg bg-red-50 text-[#DC2626] text-xs font-bold shrink-0">Hapus</button></div>`;
+      }).join('');
     });
 
     onSnapshot(query(collection(db, 'galeri'), orderBy('createdAt', 'desc')), snap => {
@@ -1144,7 +1294,7 @@
         }).join('');
         adminList.innerHTML = snap.docs.map(d => {
           const g = d.data();
-          return `<div class="border rounded-xl p-3 flex items-center justify-between gap-2"><div class="flex items-center gap-2 overflow-hidden"><img src="${g.url}" class="w-12 h-12 rounded-lg object-cover"><span class="text-xs truncate">${g.cap}</span></div><button onclick="hapusGaleri('${d.id}')" class="text-xs font-bold text-[#DC2626]">Hapus</button></div>`;
+          return `<div class="border rounded-xl p-3 flex items-center justify-between gap-2"><div class="flex items-center gap-2 overflow-hidden"><img src="${g.url}" class="w-12 h-12 rounded-lg object-cover"><span class="text-xs truncate">${g.cap}</span></div><button onclick="hapusDoc('galeri', '${d.id}', 'Foto Galeri')" class="text-xs font-bold text-[#DC2626]">Hapus</button></div>`;
         }).join('');
       }
     });
